@@ -1,0 +1,92 @@
+/*
+ * huseynov.net design tokens
+ * World: Algorave Source Floor, materials translated to the brief's pinned
+ * palette. See DESIGN.md for the reasoning behind every value here.
+ *
+ * The one rule that governs this palette: amber marks what is about to
+ * change or needs attention before it matters. It is never decoration.
+ */
+
+:root {
+  /* ---- Ground and surfaces ---------------------------------------- */
+  --ink:            #0d1014;  /* page ground */
+  --ink-raised:     #151a21;  /* a layer lifted off the ground */
+  --slate:          #1e252e;  /* resting surface for an entry */
+  --slate-line:     #2b3542;  /* structural rule, registers content */
+  --slate-line-dim: #202833;  /* the same rule, receded */
+
+  /* ---- Voice ------------------------------------------------------- */
+  --offwhite:       #f2efe8;  /* primary reading voice */
+  --muted:          #a9b2bd;  /* secondary, still AA on --ink */
+  --faint:          #8e97a3;  /* indices and structural smalls; AA at 11px on every surface */
+
+  /* ---- The single accent ------------------------------------------- */
+  --amber:          #d9962b;  /* about to change / needs attention */
+  --amber-bright:   #f0ae43;  /* the same signal, at focus or hover */
+  --amber-dim:      #8a6626;  /* the signal at rest, as a rule or edge; 3.64:1 on ink */
+
+  /* ---- State ------------------------------------------------------- */
+  --expiring:       #d9962b;  /* a credential approaching expiry */
+  --expired:        #8a919b;  /* lapsed: receded, never alarmed */
+  --live:           #7fb08a;  /* currently valid; quiet by design */
+
+  /* ---- Type -------------------------------------------------------- */
+  --font-display: 'Archivo Variable', 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --font-body:    'Archivo Variable', 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --font-mono:    'Martian Mono Variable', 'Martian Mono', ui-monospace, 'Cascadia Code', monospace;
+
+  /* Fluid scale. One ratio throughout, no ad hoc sizes. */
+  --t-stage:  clamp(2.75rem, 1.6rem + 5.6vw, 7rem);    /* the name, once */
+  --t-section: clamp(1.75rem, 1.2rem + 2.4vw, 3rem);   /* section heads */
+  --t-entry:  clamp(1.125rem, 1rem + 0.5vw, 1.4rem);   /* entry titles */
+  --t-body:   clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --t-small:  0.875rem;
+  --t-index:  0.6875rem;                                /* mono indices */
+
+  --lh-tight: 0.96;
+  --lh-head:  1.12;
+  --lh-body:  1.65;
+
+  --tracking-stage: -0.03em;
+  --tracking-index:  0.14em;
+
+  /* ---- Spacing: one rhythm ----------------------------------------- */
+  --s-1:  0.25rem;
+  --s-2:  0.5rem;
+  --s-3:  0.75rem;
+  --s-4:  1rem;
+  --s-6:  1.5rem;
+  --s-8:  2rem;
+  --s-12: 3rem;
+  --s-16: 4rem;
+  --s-24: 6rem;
+  --s-32: 8rem;
+
+  /* More space above a heading than below it. */
+  --section-gap:  clamp(4rem, 2rem + 8vw, 8rem);
+  --gutter:       clamp(1rem, 0.5rem + 2.5vw, 3rem);
+  --measure:      68ch;   /* controlled line length */
+  --rule-offset:  clamp(1rem, 0.5rem + 2vw, 2.5rem); /* the governing rule */
+
+  /* ---- The one clock ------------------------------------------------ */
+  /* Every animated thing on this page is a multiple of --beat. */
+  --beat:       200ms;
+  --beat-half:  100ms;
+  --beat-double: 400ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+
+  /* ---- Focus -------------------------------------------------------- */
+  --focus-ring: 2px solid var(--amber-bright);
+  --focus-offset: 3px;
+
+  --radius: 2px;  /* almost none: this world is ruled, not rounded */
+  --maxw: 76rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --beat: 0ms;
+    --beat-half: 0ms;
+    --beat-double: 0ms;
+  }
+}

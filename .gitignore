@@ -61,3 +61,11 @@ desktop.ini
 
 # Personal, non-site content recovered from the bucket (privacy boundary, CLAUDE.md section 2)
 archived-static/site/gulzar/
+
+# impeccable runtime scratch (surfaces/ and config.json ARE committed)
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/critique/snapshots/
+.impeccable/config.local.json
+.impeccable/build/
