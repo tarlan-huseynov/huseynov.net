@@ -1,0 +1,63 @@
+# Claude Code / agent tooling (local environment, never project source)
+.claude/
+.claude/**
+.claude.json
+.claude.local.json
+.agents/
+.mcp.json
+
+# design-taste-frontend (tasteskill) scratch + gate output
+.taste-skill/
+**/.taste-skill/
+
+# impeccable scratch + capture output
+.impeccable/
+**/.impeccable/
+
+# Credentials and private state (see CLAUDE.md section 9)
+.aws/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl.bak
+
+# Private discovery/backup artifacts (CLAUDE.md sections 1 and 9)
+backups/
+_backup/
+private/
+evidence/
+*.private.*
+
+# Node / Astro
+node_modules/
+dist/
+.astro/
+.output/
+.vercel/
+.netlify/
+*.tsbuildinfo
+
+# Caches and logs
+.cache/
+.tmp/
+*.log
+npm-debug.log*
+yarn-error.log*
+.eslintcache
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# Personal, non-site content recovered from the bucket (privacy boundary, CLAUDE.md section 2)
+archived-static/site/gulzar/

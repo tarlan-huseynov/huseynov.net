@@ -1,0 +1,339 @@
+{
+    "Contents": [
+        {
+            "Key": "css/custom.css",
+            "LastModified": "2023-07-16T16:44:38+00:00",
+            "ETag": "\"6e428e0a57e8d1be7063de7c65dba09d\"",
+            "Size": 3728,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "css/custom.min.css",
+            "LastModified": "2023-06-01T15:07:36+00:00",
+            "ETag": "\"e6b0ff3b55953da33054895da85ff673\"",
+            "Size": 2599,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "css/font-awesome.min.css",
+            "LastModified": "2023-06-01T15:07:36+00:00",
+            "ETag": "\"bd75ad6387143bcd4264a3de4cc99637\"",
+            "Size": 21819,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "css/kube.css",
+            "LastModified": "2023-06-01T15:07:37+00:00",
+            "ETag": "\"5078dc6e9135e90378d7b631c7f1f1dd\"",
+            "Size": 76077,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "css/kube.min.css",
+            "LastModified": "2023-06-01T15:07:37+00:00",
+            "ETag": "\"d3ff0073cd62024ed35f0d587b8e2bd4\"",
+            "Size": 56931,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "fonts/FontAwesome.otf",
+            "LastModified": "2023-06-01T15:08:00+00:00",
+            "ETag": "\"19231917733e2bcdf257c9be99cdbaf1\"",
+            "Size": 85908,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "fonts/fontawesome-webfont.eot",
+            "LastModified": "2023-06-01T15:07:58+00:00",
+            "ETag": "\"7149833697a959306ec3012a8588dcfa\"",
+            "Size": 56006,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "fonts/fontawesome-webfont.svg",
+            "LastModified": "2023-06-01T15:07:59+00:00",
+            "ETag": "\"26efb89ed5261b9be06bf30c659fbc75\"",
+            "Size": 287526,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "fonts/fontawesome-webfont.ttf",
+            "LastModified": "2023-06-01T15:07:59+00:00",
+            "ETag": "\"c4668ed2440df82d3fd2f8be9d31d07d\"",
+            "Size": 112160,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "fonts/fontawesome-webfont.woff",
+            "LastModified": "2023-06-01T15:08:00+00:00",
+            "ETag": "\"d95d6f5d5ab7cfefd09651800b69bd54\"",
+            "Size": 65452,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "gulzar/index.html",
+            "LastModified": "2023-06-01T15:08:24+00:00",
+            "ETag": "\"e16e6414e4da2b411ad6342529c6e961\"",
+            "Size": 2693,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "gulzar/script.js",
+            "LastModified": "2023-06-01T15:08:24+00:00",
+            "ETag": "\"0e7a9af7adc7d5ccbb483c96ebe0c26f\"",
+            "Size": 7777,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "gulzar/style.css",
+            "LastModified": "2023-06-01T15:08:24+00:00",
+            "ETag": "\"a879aaa2ee60449779a754d8439e347e\"",
+            "Size": 2133,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "img/ava.jpg",
+            "LastModified": "2023-06-01T15:08:42+00:00",
+            "ETag": "\"00299a3fc450059c89c4db55a11b4fe8\"",
+            "Size": 147868,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "img/bg.jpg",
+            "LastModified": "2023-06-01T15:08:42+00:00",
+            "ETag": "\"456ae47224060da252200efa12b55ce1\"",
+            "Size": 104807,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "img/favicon.png",
+            "LastModified": "2023-06-01T15:08:43+00:00",
+            "ETag": "\"d42fc80e125915bdf9d41e83460951bd\"",
+            "Size": 1353,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "img/separator.png",
+            "LastModified": "2023-06-01T15:08:43+00:00",
+            "ETag": "\"0937fdee72aff1bb2dccfe5cac815396\"",
+            "Size": 18707,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "index.html",
+            "LastModified": "2025-02-05T15:28:41+00:00",
+            "ETag": "\"5974c739aaa0992ce89c009ad551888e\"",
+            "ChecksumAlgorithm": [
+                "CRC64NVME"
+            ],
+            "ChecksumType": "FULL_OBJECT",
+            "Size": 15213,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "js/accordion.js",
+            "LastModified": "2023-06-01T15:09:06+00:00",
+            "ETag": "\"328a7ad5ce5ea55a78d4c3b67c5cf64e\"",
+            "Size": 4785,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "js/autocomplete.js",
+            "LastModified": "2023-06-01T15:09:06+00:00",
+            "ETag": "\"6fc6b31c6b8729c9eabe4c0f42c9c197\"",
+            "Size": 5233,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "js/buttons.js",
+            "LastModified": "2023-06-01T15:09:07+00:00",
+            "ETag": "\"e57e3a6a2f2653ef7d5036adda222819\"",
+            "Size": 3205,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "js/check-all.js",
+            "LastModified": "2023-06-01T15:09:07+00:00",
+            "ETag": "\"fc35c7cd86014c130942ef9b2241b810\"",
+            "Size": 3453,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "js/dropdown.js",
+            "LastModified": "2023-06-01T15:09:08+00:00",
+            "ETag": "\"88ab0e264b96707418207dc185b81de8\"",
+            "Size": 5629,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "js/filterbox.js",
+            "LastModified": "2023-06-01T15:09:08+00:00",
+            "ETag": "\"727f5c83f27ab6d0c7eee3cb43d5cc5e\"",
+            "Size": 6409,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "js/infinite-scroll.js",
+            "LastModified": "2023-06-01T15:09:08+00:00",
+            "ETag": "\"49ef40e28a13247d65585ab64cc56c8c\"",
+            "Size": 3335,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "js/jquery.min.js",
+            "LastModified": "2023-06-01T15:09:09+00:00",
+            "ETag": "\"e22f82a5194d1f03ecb712baad2df66c\"",
+            "Size": 84284,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "js/kube.js",
+            "LastModified": "2023-06-01T15:09:09+00:00",
+            "ETag": "\"9b2b7ec7ad7c79a6aaa3a96606ee604e\"",
+            "Size": 66606,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "js/kube.min.js",
+            "LastModified": "2023-06-01T15:09:10+00:00",
+            "ETag": "\"04d25a3fef0ad1272158305655c4ba10\"",
+            "Size": 42437,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "js/livesearch.js",
+            "LastModified": "2023-06-01T15:09:11+00:00",
+            "ETag": "\"852943324ef2a8edb8d4732fbde698a0\"",
+            "Size": 4196,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "js/message.js",
+            "LastModified": "2023-06-01T15:09:11+00:00",
+            "ETag": "\"6e8acb5ca01cd4cd669a47e86c75eae5\"",
+            "Size": 3730,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "js/modal.js",
+            "LastModified": "2023-06-01T15:09:12+00:00",
+            "ETag": "\"47eff5959d12f90f72f3aee03bd6faa3\"",
+            "Size": 8372,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "js/navigation-fixed.js",
+            "LastModified": "2023-06-01T15:09:12+00:00",
+            "ETag": "\"74d9707db564e0f58f5312b2b4b02793\"",
+            "Size": 2524,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "js/navigation-toggle.js",
+            "LastModified": "2023-06-01T15:09:13+00:00",
+            "ETag": "\"03c2a14ff88a5cf33eaf518b9b42b13f\"",
+            "Size": 3270,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "js/progress.js",
+            "LastModified": "2023-06-01T15:09:13+00:00",
+            "ETag": "\"a882167e12315def042661a09cfc6472\"",
+            "Size": 642,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "js/site.js",
+            "LastModified": "2023-06-01T15:09:14+00:00",
+            "ETag": "\"4ecabb95896b9f3eff593997d6ff1799\"",
+            "Size": 475,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "js/tabs.js",
+            "LastModified": "2023-06-01T15:09:14+00:00",
+            "ETag": "\"c0e26a2b009a9384da408d0356769656\"",
+            "Size": 4390,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "js/textfit.js",
+            "LastModified": "2023-06-01T15:09:14+00:00",
+            "ETag": "\"9bea641d5806bcf07887656e1d12f65f\"",
+            "Size": 1314,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "js/tooltip.js",
+            "LastModified": "2023-06-01T15:09:15+00:00",
+            "ETag": "\"94f8b1689d0541e5f3a7e515646706b8\"",
+            "Size": 2043,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "js/typed.min.js",
+            "LastModified": "2023-06-01T15:09:15+00:00",
+            "ETag": "\"b348e95873e3b3000b444f3186bf9717\"",
+            "Size": 3253,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "js/upload.js",
+            "LastModified": "2023-06-01T15:09:16+00:00",
+            "ETag": "\"339891acd9d5df8dc46aad1ace4ac0e6\"",
+            "Size": 4042,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "js/validate.js",
+            "LastModified": "2023-06-01T15:09:16+00:00",
+            "ETag": "\"0cdf6d8f37248c9d8b15fe3e4b049618\"",
+            "Size": 6417,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "scss/custom.scss",
+            "LastModified": "2023-06-01T15:09:37+00:00",
+            "ETag": "\"05cddf8b346defccb9de0accda9d78b7\"",
+            "Size": 2286,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "scss/partials/_base.scss",
+            "LastModified": "2023-06-01T15:09:37+00:00",
+            "ETag": "\"19108a129def289daa3ca830464639bd\"",
+            "Size": 417,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "scss/partials/_mixins.scss",
+            "LastModified": "2023-06-01T15:09:38+00:00",
+            "ETag": "\"2153213192e46cf4398727254ac99561\"",
+            "Size": 552,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "scss/partials/_responsive.scss",
+            "LastModified": "2023-06-01T15:09:38+00:00",
+            "ETag": "\"0c7861dbb50021d37b64b79766974ac2\"",
+            "Size": 229,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "scss/partials/_variables.scss",
+            "LastModified": "2023-06-01T15:09:39+00:00",
+            "ETag": "\"20303a2704220cd54e66c5cb9d8cb03a\"",
+            "Size": 162,
+            "StorageClass": "STANDARD"
+        },
+        {
+            "Key": "scss/vendors/_typed.scss",
+            "LastModified": "2023-06-01T15:09:39+00:00",
+            "ETag": "\"e42c4bed030964ca023353172354c0f3\"",
+            "Size": 660,
+            "StorageClass": "STANDARD"
+        }
+    ],
+    "RequestCharged": null,
+    "Prefix": ""
+}

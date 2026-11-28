@@ -1,0 +1,343 @@
+{
+  "bucket": "tarlan-resume-webpage",
+  "region": "eu-central-1",
+  "distribution": "EF9D46NNIFNJA",
+  "capturedAt": "2026-11-29",
+  "objects": [
+    {
+      "key": "css/custom.css",
+      "size": 3728,
+      "etag": "6e428e0a57e8d1be7063de7c65dba09d",
+      "localMd5": "6e428e0a57e8d1be7063de7c65dba09d",
+      "match": true
+    },
+    {
+      "key": "css/custom.min.css",
+      "size": 2599,
+      "etag": "e6b0ff3b55953da33054895da85ff673",
+      "localMd5": "e6b0ff3b55953da33054895da85ff673",
+      "match": true
+    },
+    {
+      "key": "css/font-awesome.min.css",
+      "size": 21819,
+      "etag": "bd75ad6387143bcd4264a3de4cc99637",
+      "localMd5": "bd75ad6387143bcd4264a3de4cc99637",
+      "match": true
+    },
+    {
+      "key": "css/kube.css",
+      "size": 76077,
+      "etag": "5078dc6e9135e90378d7b631c7f1f1dd",
+      "localMd5": "5078dc6e9135e90378d7b631c7f1f1dd",
+      "match": true
+    },
+    {
+      "key": "css/kube.min.css",
+      "size": 56931,
+      "etag": "d3ff0073cd62024ed35f0d587b8e2bd4",
+      "localMd5": "d3ff0073cd62024ed35f0d587b8e2bd4",
+      "match": true
+    },
+    {
+      "key": "fonts/FontAwesome.otf",
+      "size": 85908,
+      "etag": "19231917733e2bcdf257c9be99cdbaf1",
+      "localMd5": "19231917733e2bcdf257c9be99cdbaf1",
+      "match": true
+    },
+    {
+      "key": "fonts/fontawesome-webfont.eot",
+      "size": 56006,
+      "etag": "7149833697a959306ec3012a8588dcfa",
+      "localMd5": "7149833697a959306ec3012a8588dcfa",
+      "match": true
+    },
+    {
+      "key": "fonts/fontawesome-webfont.svg",
+      "size": 287526,
+      "etag": "26efb89ed5261b9be06bf30c659fbc75",
+      "localMd5": "26efb89ed5261b9be06bf30c659fbc75",
+      "match": true
+    },
+    {
+      "key": "fonts/fontawesome-webfont.ttf",
+      "size": 112160,
+      "etag": "c4668ed2440df82d3fd2f8be9d31d07d",
+      "localMd5": "c4668ed2440df82d3fd2f8be9d31d07d",
+      "match": true
+    },
+    {
+      "key": "fonts/fontawesome-webfont.woff",
+      "size": 65452,
+      "etag": "d95d6f5d5ab7cfefd09651800b69bd54",
+      "localMd5": "d95d6f5d5ab7cfefd09651800b69bd54",
+      "match": true
+    },
+    {
+      "key": "gulzar/index.html",
+      "size": 2693,
+      "etag": "e16e6414e4da2b411ad6342529c6e961",
+      "localMd5": "e16e6414e4da2b411ad6342529c6e961",
+      "match": true
+    },
+    {
+      "key": "gulzar/script.js",
+      "size": 7777,
+      "etag": "0e7a9af7adc7d5ccbb483c96ebe0c26f",
+      "localMd5": "0e7a9af7adc7d5ccbb483c96ebe0c26f",
+      "match": true
+    },
+    {
+      "key": "gulzar/style.css",
+      "size": 2133,
+      "etag": "a879aaa2ee60449779a754d8439e347e",
+      "localMd5": "a879aaa2ee60449779a754d8439e347e",
+      "match": true
+    },
+    {
+      "key": "img/ava.jpg",
+      "size": 147868,
+      "etag": "00299a3fc450059c89c4db55a11b4fe8",
+      "localMd5": "00299a3fc450059c89c4db55a11b4fe8",
+      "match": true
+    },
+    {
+      "key": "img/bg.jpg",
+      "size": 104807,
+      "etag": "456ae47224060da252200efa12b55ce1",
+      "localMd5": "456ae47224060da252200efa12b55ce1",
+      "match": true
+    },
+    {
+      "key": "img/favicon.png",
+      "size": 1353,
+      "etag": "d42fc80e125915bdf9d41e83460951bd",
+      "localMd5": "d42fc80e125915bdf9d41e83460951bd",
+      "match": true
+    },
+    {
+      "key": "img/separator.png",
+      "size": 18707,
+      "etag": "0937fdee72aff1bb2dccfe5cac815396",
+      "localMd5": "0937fdee72aff1bb2dccfe5cac815396",
+      "match": true
+    },
+    {
+      "key": "index.html",
+      "size": 15213,
+      "etag": "5974c739aaa0992ce89c009ad551888e",
+      "localMd5": "5974c739aaa0992ce89c009ad551888e",
+      "match": true
+    },
+    {
+      "key": "js/accordion.js",
+      "size": 4785,
+      "etag": "328a7ad5ce5ea55a78d4c3b67c5cf64e",
+      "localMd5": "328a7ad5ce5ea55a78d4c3b67c5cf64e",
+      "match": true
+    },
+    {
+      "key": "js/autocomplete.js",
+      "size": 5233,
+      "etag": "6fc6b31c6b8729c9eabe4c0f42c9c197",
+      "localMd5": "6fc6b31c6b8729c9eabe4c0f42c9c197",
+      "match": true
+    },
+    {
+      "key": "js/buttons.js",
+      "size": 3205,
+      "etag": "e57e3a6a2f2653ef7d5036adda222819",
+      "localMd5": "e57e3a6a2f2653ef7d5036adda222819",
+      "match": true
+    },
+    {
+      "key": "js/check-all.js",
+      "size": 3453,
+      "etag": "fc35c7cd86014c130942ef9b2241b810",
+      "localMd5": "fc35c7cd86014c130942ef9b2241b810",
+      "match": true
+    },
+    {
+      "key": "js/dropdown.js",
+      "size": 5629,
+      "etag": "88ab0e264b96707418207dc185b81de8",
+      "localMd5": "88ab0e264b96707418207dc185b81de8",
+      "match": true
+    },
+    {
+      "key": "js/filterbox.js",
+      "size": 6409,
+      "etag": "727f5c83f27ab6d0c7eee3cb43d5cc5e",
+      "localMd5": "727f5c83f27ab6d0c7eee3cb43d5cc5e",
+      "match": true
+    },
+    {
+      "key": "js/infinite-scroll.js",
+      "size": 3335,
+      "etag": "49ef40e28a13247d65585ab64cc56c8c",
+      "localMd5": "49ef40e28a13247d65585ab64cc56c8c",
+      "match": true
+    },
+    {
+      "key": "js/jquery.min.js",
+      "size": 84284,
+      "etag": "e22f82a5194d1f03ecb712baad2df66c",
+      "localMd5": "e22f82a5194d1f03ecb712baad2df66c",
+      "match": true
+    },
+    {
+      "key": "js/kube.js",
+      "size": 66606,
+      "etag": "9b2b7ec7ad7c79a6aaa3a96606ee604e",
+      "localMd5": "9b2b7ec7ad7c79a6aaa3a96606ee604e",
+      "match": true
+    },
+    {
+      "key": "js/kube.min.js",
+      "size": 42437,
+      "etag": "04d25a3fef0ad1272158305655c4ba10",
+      "localMd5": "04d25a3fef0ad1272158305655c4ba10",
+      "match": true
+    },
+    {
+      "key": "js/livesearch.js",
+      "size": 4196,
+      "etag": "852943324ef2a8edb8d4732fbde698a0",
+      "localMd5": "852943324ef2a8edb8d4732fbde698a0",
+      "match": true
+    },
+    {
+      "key": "js/message.js",
+      "size": 3730,
+      "etag": "6e8acb5ca01cd4cd669a47e86c75eae5",
+      "localMd5": "6e8acb5ca01cd4cd669a47e86c75eae5",
+      "match": true
+    },
+    {
+      "key": "js/modal.js",
+      "size": 8372,
+      "etag": "47eff5959d12f90f72f3aee03bd6faa3",
+      "localMd5": "47eff5959d12f90f72f3aee03bd6faa3",
+      "match": true
+    },
+    {
+      "key": "js/navigation-fixed.js",
+      "size": 2524,
+      "etag": "74d9707db564e0f58f5312b2b4b02793",
+      "localMd5": "74d9707db564e0f58f5312b2b4b02793",
+      "match": true
+    },
+    {
+      "key": "js/navigation-toggle.js",
+      "size": 3270,
+      "etag": "03c2a14ff88a5cf33eaf518b9b42b13f",
+      "localMd5": "03c2a14ff88a5cf33eaf518b9b42b13f",
+      "match": true
+    },
+    {
+      "key": "js/progress.js",
+      "size": 642,
+      "etag": "a882167e12315def042661a09cfc6472",
+      "localMd5": "a882167e12315def042661a09cfc6472",
+      "match": true
+    },
+    {
+      "key": "js/site.js",
+      "size": 475,
+      "etag": "4ecabb95896b9f3eff593997d6ff1799",
+      "localMd5": "4ecabb95896b9f3eff593997d6ff1799",
+      "match": true
+    },
+    {
+      "key": "js/tabs.js",
+      "size": 4390,
+      "etag": "c0e26a2b009a9384da408d0356769656",
+      "localMd5": "c0e26a2b009a9384da408d0356769656",
+      "match": true
+    },
+    {
+      "key": "js/textfit.js",
+      "size": 1314,
+      "etag": "9bea641d5806bcf07887656e1d12f65f",
+      "localMd5": "9bea641d5806bcf07887656e1d12f65f",
+      "match": true
+    },
+    {
+      "key": "js/tooltip.js",
+      "size": 2043,
+      "etag": "94f8b1689d0541e5f3a7e515646706b8",
+      "localMd5": "94f8b1689d0541e5f3a7e515646706b8",
+      "match": true
+    },
+    {
+      "key": "js/typed.min.js",
+      "size": 3253,
+      "etag": "b348e95873e3b3000b444f3186bf9717",
+      "localMd5": "b348e95873e3b3000b444f3186bf9717",
+      "match": true
+    },
+    {
+      "key": "js/upload.js",
+      "size": 4042,
+      "etag": "339891acd9d5df8dc46aad1ace4ac0e6",
+      "localMd5": "339891acd9d5df8dc46aad1ace4ac0e6",
+      "match": true
+    },
+    {
+      "key": "js/validate.js",
+      "size": 6417,
+      "etag": "0cdf6d8f37248c9d8b15fe3e4b049618",
+      "localMd5": "0cdf6d8f37248c9d8b15fe3e4b049618",
+      "match": true
+    },
+    {
+      "key": "scss/custom.scss",
+      "size": 2286,
+      "etag": "05cddf8b346defccb9de0accda9d78b7",
+      "localMd5": "05cddf8b346defccb9de0accda9d78b7",
+      "match": true
+    },
+    {
+      "key": "scss/partials/_base.scss",
+      "size": 417,
+      "etag": "19108a129def289daa3ca830464639bd",
+      "localMd5": "19108a129def289daa3ca830464639bd",
+      "match": true
+    },
+    {
+      "key": "scss/partials/_mixins.scss",
+      "size": 552,
+      "etag": "2153213192e46cf4398727254ac99561",
+      "localMd5": "2153213192e46cf4398727254ac99561",
+      "match": true
+    },
+    {
+      "key": "scss/partials/_responsive.scss",
+      "size": 229,
+      "etag": "0c7861dbb50021d37b64b79766974ac2",
+      "localMd5": "0c7861dbb50021d37b64b79766974ac2",
+      "match": true
+    },
+    {
+      "key": "scss/partials/_variables.scss",
+      "size": 162,
+      "etag": "20303a2704220cd54e66c5cb9d8cb03a",
+      "localMd5": "20303a2704220cd54e66c5cb9d8cb03a",
+      "match": true
+    },
+    {
+      "key": "scss/vendors/_typed.scss",
+      "size": 660,
+      "etag": "e42c4bed030964ca023353172354c0f3",
+      "localMd5": "e42c4bed030964ca023353172354c0f3",
+      "match": true
+    }
+  ],
+  "note": "gulzar/ objects remain in S3 and in the local private/ archive, but are excluded from this public repository under the CLAUDE.md section 2 privacy boundary (personal content naming a private individual). They are NOT deleted from the bucket.",
+  "excludedFromRepo": [
+    "gulzar/index.html",
+    "gulzar/script.js",
+    "gulzar/style.css"
+  ]
+}
