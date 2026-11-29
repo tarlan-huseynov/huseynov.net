@@ -106,6 +106,21 @@ check('legacy anchors from the previous site are preserved', async () => {
   }
 });
 
+// The owner does not want em dashes anywhere on the site. They creep back in
+// through synced provider data and through generated metadata, so this fails
+// the build rather than relying on anyone noticing. En dashes are left alone:
+// they carry AWS's own certification names and date ranges.
+check('no em dashes anywhere on the site', async () => {
+  for (const path of ['/', '/404.html']) {
+    const { body } = await get(path);
+    if (body.includes('\u2014')) {
+      const where = body.split('\u2014').slice(0, -1)
+        .map((seg) => seg.slice(-45).replace(/\s+/g, ' ')).slice(0, 3);
+      throw new Error(`em dash on ${path} after: ${where.map((w) => `"…${w}"`).join(', ')}`);
+    }
+  }
+});
+
 const run = async () => {
   let failed = 0;
   for (const { name, fn } of checks) {
