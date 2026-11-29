@@ -25,7 +25,7 @@ const shown = recognition.filter((r) => r.publicationStatus === 'published');
         <img
           src="/images/portrait-646.webp"
           srcset="/images/portrait-360.webp 360w, /images/portrait-520.webp 520w, /images/portrait-646.webp 646w, /images/portrait-900.webp 900w, /images/portrait-1024.webp 1024w"
-          sizes="(min-width: 62rem) 24rem, (min-width: 46rem) 20rem, calc(100vw - 2 * var(--gutter))"
+          sizes="(min-width: 62rem) 38vw, (min-width: 46rem) 20rem, calc(100vw - 2 * var(--gutter))"
           width={profile.portrait.width}
           height={profile.portrait.height}
           alt={profile.portrait.alt}
@@ -70,9 +70,9 @@ const shown = recognition.filter((r) => r.publicationStatus === 'published');
     display: grid;
     gap: clamp(2rem, 1rem + 4vw, 3.5rem);
     grid-template-columns: 1fr;
-    /* Top-aligned: the copy column is tall, and bottom-aligning the
-       portrait left a dead gap beside the name. */
-    align-items: start;
+    /* Stretch, so the portrait fills its column's height rather than
+       sitting small in the corner with dead space beneath it. */
+    align-items: stretch;
   }
   @media (min-width: 62rem) {
     .hero__top { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
@@ -115,10 +115,20 @@ const shown = recognition.filter((r) => r.publicationStatus === 'published');
     max-width: 20rem;
     overflow: hidden;
   }
+  /* Base first, so the desktop override below actually wins on source order. */
+  .hero__portrait img { width: 100%; height: auto; display: block; }
+
   @media (min-width: 62rem) {
-    .hero__portrait { justify-self: end; max-width: none; margin-top: var(--s-3); }
+    /* justify-self: end would shrink the figure to its content width, which
+       is what left it small and pinned to the right edge. */
+    .hero__portrait {
+      max-width: none;
+      margin-top: var(--s-3);
+      align-self: stretch;
+      min-height: 26rem;
+    }
+    .hero__portrait img { height: 100%; object-fit: cover; object-position: 50% 15%; }
   }
-  .hero__portrait img { width: 100%; height: auto; }
 
   /* Four records read across one row, never opened individually. */
   .recognition {
