@@ -12,6 +12,20 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { guardedFetch } from './lib/fetch-guard.mjs';
 
 const USERNAME = 'tarlan-huseynov';
+
+/**
+ * The site carries no em dashes, by the owner's explicit preference, and
+ * article titles arrive from dev.to exactly as written there. Normalising
+ * here rather than in the data file means tomorrow's refresh cannot put one
+ * back. A lowercase continuation simply loses the dash ("X - with Y" reads
+ * as "X with Y"); anything else becomes a colon, the usual title separator.
+ */
+export function stripEmDash(text) {
+  return text
+    .replace(/\s*\u2014\s*([a-z])/g, ' $1')
+    .replace(/\s*\u2014\s*/g, ': ')
+    .trim();
+}
 const OUT = new URL('../src/content/data/writing.json', import.meta.url);
 
 async function readJsonOr(p, fallback) {
@@ -47,7 +61,7 @@ async function main() {
   for (const a of incoming) {
     const rec = {
       id: String(a.id),
-      title: a.title,
+      title: stripEmDash(a.title),
       url: a.url,
       publishedAt: (a.published_at ?? '').slice(0, 10),
       // The publication an article appeared under, when it is not self-published.

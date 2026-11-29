@@ -61,7 +61,7 @@
   },
   {
     "id": "1882040",
-    "title": "EKS Secret Management — with Golang, AWS ParameterStore and Terraform",
+    "title": "EKS Secret Management with Golang, AWS ParameterStore and Terraform",
     "url": "https://dev.to/tarlan-huseynov/eks-secret-management-with-golang-aws-parameterstore-and-terraform-4h24",
     "publishedAt": "2024-06-09",
     "publication": null,
