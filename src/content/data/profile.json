@@ -6,16 +6,17 @@
   "email": "tarlan@huseynov.net",
   "portrait": {
     "src": "/images/portrait-646.webp",
-    "width": 646,
-    "height": 754,
-    "alt": "Tarlan Huseynov outdoors on the Baku seafront, looking off to one side",
-    "note": "The only available photograph. Cropped and colour-corrected from the previous site’s image; nothing added."
+    "width": 820,
+    "height": 958,
+    "alt": "Tarlan Huseynov with arms folded, wearing the gold AWS Certified jacket",
+    "note": "Owner-supplied portrait, 2026. The generative-tool watermark in the bottom-right corner was removed by reconstructing the background gradient; nothing else in the image was altered."
   },
   "eyebrow": "Cloud engineering · Generative AI · Community",
   "heading": "Building reliable cloud platforms. Sharing what I learn.",
   "intro": [
-    "I work across cloud architecture, SRE and DevOps: designing AWS platforms, keeping them reliable, and automating the path that gets software to production.",
-    "I started AWS User Group Baku so there’d be somewhere local to learn this together. We run workshops and talks, and I write some of it down on dev.to."
+    "I’m Tarlan Huseynov, a DevOps & Cloud Engineer based in Baku. I work on the foundations behind software: cloud architecture, Kubernetes platforms, delivery automation, and reliable operations. My focus also extends to generative AI, where I build agentic workflows that connect AI capabilities with practical engineering needs.",
+    "Alongside that work, I help grow the local cloud community through AWS User Group Baku and the AWS Community Builder program. I organize hands-on events, deliver talks and demos, and share lessons from building and operating real systems.",
+    "This website brings those efforts together: my engineering experience, professional certifications, and contributions to the community."
   ],
   "about": [
     "I build and operate cloud platforms, and most of my work is the unglamorous half: making infrastructure reproducible, deployments boring, and systems that page people less at three in the morning. That spans AWS, Kubernetes, Terraform, CI/CD and GitOps, and more recently agentic AI, which turns out to need exactly the same operational discipline as everything else.",
@@ -86,6 +87,7 @@
   "disciplines": [
     "Cloud Architect",
     "SRE",
-    "DevOps"
+    "DevOps",
+    "Community Leader"
   ]
 }
