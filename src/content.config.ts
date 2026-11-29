@@ -36,6 +36,9 @@ const events = defineCollection({
     sourceUrl: httpsUrl,
     platform: z.enum(['Meetup', 'Luhive', 'LinkedIn', 'Other']),
     image: z.string().nullable().default(null),
+    /** Written by enrich-events so the thumbnail can reserve its box. */
+    imageWidth: z.number().int().positive().nullable().default(null),
+    imageHeight: z.number().int().positive().nullable().default(null),
     imageAlt: z.string().nullable().default(null),
     imageSourceUrl: httpsUrl.nullable().default(null),
     imageRightsNote: z.string().nullable().default(null),

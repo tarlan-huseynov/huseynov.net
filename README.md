@@ -26,6 +26,7 @@ No AWS access is needed to develop, build, or run the content scripts.
 | `npm run validate` | Editorial rules: sources, roles, credential status |
 | `npm run sync:credly` | Refresh credentials from Credly |
 | `npm run sync:devto` | Refresh the writing list from dev.to |
+| `npm run enrich:events` | Cache event artwork from the source platforms |
 
 ## Editing content
 
@@ -96,6 +97,24 @@ resized but never recoloured or cropped.
 `npm run sync:devto` refreshes `src/content/data/writing.json` from the
 documented dev.to API, and the daily workflow keeps it current. Articles
 appear in the Community & Speaking section alongside events.
+
+## Event artwork
+
+`npm run enrich:events` caches each event's poster into
+`public/images/events/` so the site makes no cross-origin image requests and
+still renders when a platform is down. It only fetches events that have no
+image yet; pass `--force` to refetch everything, or `--only=<id>` for one.
+
+Two routes, because the platforms publish different things. Meetup's
+`og:image` is the poster itself, taken at its high-resolution variant. Luhive's
+`og:image` is a generated share card — white background, Luhive branding and
+the title as text — with the real poster inset as a square, so only that inset
+is detected and cropped. The crop validates what it finds and gives up rather
+than guessing, which means a Luhive template change degrades to the last
+cached image, not a broken one.
+
+Artwork belongs to the event organisers. Each record keeps its
+`imageSourceUrl` and `imageRightsNote`.
 
 ## Architecture and operations
 

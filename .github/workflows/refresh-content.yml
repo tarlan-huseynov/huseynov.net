@@ -36,6 +36,11 @@ jobs:
       - name: Sync dev.to articles
         run: npm run sync:devto
 
+      # Only fetches artwork for events that have none cached yet, so the
+      # daily run is a no-op until an event is added.
+      - name: Cache artwork for any new event
+        run: npm run enrich:events
+
       # Invalid or partial data must not reach main.
       - name: Validate the refreshed content
         run: npm run validate

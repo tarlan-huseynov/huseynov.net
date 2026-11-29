@@ -24,7 +24,13 @@
       "roleEvidencedInSource": false,
       "note": "Event and date confirmed on luhive. Owner states speaker role; not stated in the listing itself. Role confirmed by the owner on 2026-11-29.",
       "roleConfirmedByOwner": "2026-11-29"
-    }
+    },
+    "image": "/images/events/code-busters-commit-to-aws-cloud-2026.webp",
+    "imageAlt": "Event artwork for Code Busters Workshop: From Commit to AWS Cloud, Powered by GitHub Actions",
+    "imageSourceUrl": "https://luhive.com/api/og/event/azerbaijan-github-community/code-busters-worksop-from-commit-to-aws-cloud-powered-by-git?v=1795066127266",
+    "imageRightsNote": "Event artwork published by the organiser on Luhive, cached locally for display. Retrieved via luhive-card-crop.",
+    "imageWidth": 450,
+    "imageHeight": 450
   },
   {
     "id": "aws-compute-vms-to-age-of-ai-2026",
@@ -51,7 +57,13 @@
       "roleEvidencedInSource": false,
       "note": "Confirmed as a past event on luhive. Resolves the contract's unverified 2026-11-14 candidate. Role confirmed by the owner on 2026-11-29.",
       "roleConfirmedByOwner": "2026-11-29"
-    }
+    },
+    "image": "/images/events/aws-compute-vms-to-age-of-ai-2026.webp",
+    "imageAlt": "Event artwork for AWS Compute: From Virtual Machines to the Age of AI",
+    "imageSourceUrl": "https://luhive.com/api/og/event/aws-oyu/aws-compute-from-virtual-machines-to-the-age?v=1793817890364",
+    "imageRightsNote": "Event artwork published by the organiser on Luhive, cached locally for display. Retrieved via luhive-card-crop.",
+    "imageWidth": 450,
+    "imageHeight": 450
   },
   {
     "id": "agentic-football-cup-2026",
@@ -78,7 +90,13 @@
       "roleEvidencedInSource": false,
       "note": "Event, date and venue confirmed on Meetup. Role confirmed by the owner on 2026-11-29.",
       "roleConfirmedByOwner": "2026-11-29"
-    }
+    },
+    "image": "/images/events/agentic-football-cup-2026.webp",
+    "imageAlt": "Event artwork for AWS Agentic Football Cup",
+    "imageSourceUrl": "https://secure.meetupstatic.com/photos/event/2/2/c/6/highres_536408902.jpeg",
+    "imageRightsNote": "Event artwork published by the organiser on Meetup, cached locally for display. Retrieved via meetup-og.",
+    "imageWidth": 704,
+    "imageHeight": 396
   },
   {
     "id": "bedrock-agentcore-workshop-2026",
@@ -105,7 +123,13 @@
       "roleEvidencedInSource": false,
       "note": "Listing names Daz Akbarov, Almas Moldakanov and Mahir Garibli as leading the session, with the AWS UG Baku community team. Role confirmed by the owner on 2026-11-29.",
       "roleConfirmedByOwner": "2026-11-29"
-    }
+    },
+    "image": "/images/events/bedrock-agentcore-workshop-2026.webp",
+    "imageAlt": "Event artwork for Workshop Series: Getting Started with Bedrock AgentCore",
+    "imageSourceUrl": "https://secure.meetupstatic.com/photos/event/9/5/1/2/highres_534398162.jpeg",
+    "imageRightsNote": "Event artwork published by the organiser on Meetup, cached locally for display. Retrieved via meetup-og.",
+    "imageWidth": 704,
+    "imageHeight": 396
   },
   {
     "id": "aws-general-immersion-day-2026",
@@ -131,7 +155,13 @@
       "roleEvidencedInSource": false,
       "note": "Event, date and venue confirmed on Meetup. Role confirmed by the owner on 2026-11-29.",
       "roleConfirmedByOwner": "2026-11-29"
-    }
+    },
+    "image": "/images/events/aws-general-immersion-day-2026.webp",
+    "imageAlt": "Event artwork for Workshop Series: AWS General Immersion Day",
+    "imageSourceUrl": "https://secure.meetupstatic.com/photos/event/a/8/1/0/highres_534283024.jpeg",
+    "imageRightsNote": "Event artwork published by the organiser on Meetup, cached locally for display. Retrieved via meetup-og.",
+    "imageWidth": 704,
+    "imageHeight": 396
   },
   {
     "id": "hackcafe-april-edition-2026",
@@ -157,7 +187,13 @@
       "roleEvidencedInSource": false,
       "note": "Confirmed as a past event on luhive. Not present in the contract's candidate list. Role confirmed by the owner on 2026-11-29.",
       "roleConfirmedByOwner": "2026-11-29"
-    }
+    },
+    "image": "/images/events/hackcafe-april-edition-2026.webp",
+    "imageAlt": "Event artwork for HackCafe: April Edition",
+    "imageSourceUrl": "https://luhive.com/api/og/event/aws-baku/hackcafe-april-edition?v=1775047545982",
+    "imageRightsNote": "Event artwork published by the organiser on Luhive, cached locally for display. Retrieved via luhive-card-crop.",
+    "imageWidth": 450,
+    "imageHeight": 450
   },
   {
     "id": "hackcafe-1-2026",
@@ -183,7 +219,13 @@
       "roleEvidencedInSource": false,
       "note": "Confirms the contract's HackCafé #1 candidate at 2026-03-29, distinct from the Edge workshop on 2026-03-28. Role confirmed by the owner on 2026-11-29.",
       "roleConfirmedByOwner": "2026-11-29"
-    }
+    },
+    "image": "/images/events/hackcafe-1-2026.webp",
+    "imageAlt": "Event artwork for HackCafé",
+    "imageSourceUrl": "https://secure.meetupstatic.com/photos/event/c/f/d/9/highres_533393209.jpeg",
+    "imageRightsNote": "Event artwork published by the organiser on Meetup, cached locally for display. Retrieved via meetup-og.",
+    "imageWidth": 704,
+    "imageHeight": 704
   },
   {
     "id": "aws-workshop-taking-apps-to-the-edge-2026",
@@ -211,7 +253,13 @@
       "roleEvidencedInSource": false,
       "note": "Confirms the contract's AWS Edge workshop candidate at 2026-03-28. Also listed on luhive. Role confirmed by the owner on 2026-11-29.",
       "roleConfirmedByOwner": "2026-11-29"
-    }
+    },
+    "image": "/images/events/aws-workshop-taking-apps-to-the-edge-2026.webp",
+    "imageAlt": "Event artwork for AWS Workshop: Taking Apps to the Edge",
+    "imageSourceUrl": "https://secure.meetupstatic.com/photos/event/4/e/d/5/highres_533120181.jpeg",
+    "imageRightsNote": "Event artwork published by the organiser on Meetup, cached locally for display. Retrieved via meetup-og.",
+    "imageWidth": 704,
+    "imageHeight": 396
   },
   {
     "id": "devops-cloudops-without-the-fluff-2026",
@@ -237,7 +285,13 @@
       "roleEvidencedInSource": false,
       "note": "Event, date and venue confirmed on Meetup. Role confirmed by the owner on 2026-11-29.",
       "roleConfirmedByOwner": "2026-11-29"
-    }
+    },
+    "image": "/images/events/devops-cloudops-without-the-fluff-2026.webp",
+    "imageAlt": "Event artwork for DevOps & CloudOps without the Fluff",
+    "imageSourceUrl": "https://secure.meetupstatic.com/photos/event/6/8/c/8/highres_532946824.jpeg",
+    "imageRightsNote": "Event artwork published by the organiser on Meetup, cached locally for display. Retrieved via meetup-og.",
+    "imageWidth": 704,
+    "imageHeight": 396
   },
   {
     "id": "modern-container-workloads-ecs-2025",
@@ -265,7 +319,13 @@
       "roleEvidencedInSource": false,
       "note": "Event, date and venue confirmed on Meetup. Role confirmed by the owner on 2026-11-29.",
       "roleConfirmedByOwner": "2026-11-29"
-    }
+    },
+    "image": "/images/events/modern-container-workloads-ecs-2025.webp",
+    "imageAlt": "Event artwork for Modern Container Workloads with ECS",
+    "imageSourceUrl": "https://secure.meetupstatic.com/photos/event/1/8/3/highres_531720387.jpeg",
+    "imageRightsNote": "Event artwork published by the organiser on Meetup, cached locally for display. Retrieved via meetup-og.",
+    "imageWidth": 704,
+    "imageHeight": 396
   },
   {
     "id": "builders-journey-with-aws-cloud-2025",
@@ -292,7 +352,13 @@
       "roleEvidencedInSource": false,
       "note": "Event, date and venue confirmed on Meetup. Role confirmed by the owner on 2026-11-29.",
       "roleConfirmedByOwner": "2026-11-29"
-    }
+    },
+    "image": "/images/events/builders-journey-with-aws-cloud-2025.webp",
+    "imageAlt": "Event artwork for Builder's Journey with AWS Cloud",
+    "imageSourceUrl": "https://secure.meetupstatic.com/photos/event/1/4/6/e/highres_530405230.jpeg",
+    "imageRightsNote": "Event artwork published by the organiser on Meetup, cached locally for display. Retrieved via meetup-og.",
+    "imageWidth": 704,
+    "imageHeight": 396
   },
   {
     "id": "aws-builder-cards-game-day-2025-09",
@@ -319,7 +385,13 @@
       "roleEvidencedInSource": false,
       "note": "Event, date and venue confirmed on Meetup. Role confirmed by the owner on 2026-11-29.",
       "roleConfirmedByOwner": "2026-11-29"
-    }
+    },
+    "image": "/images/events/aws-builder-cards-game-day-2025-09.webp",
+    "imageAlt": "Event artwork for AWS Builder Cards Game Day",
+    "imageSourceUrl": "https://secure.meetupstatic.com/photos/event/6/c/7/b/highres_529947771.jpeg",
+    "imageRightsNote": "Event artwork published by the organiser on Meetup, cached locally for display. Retrieved via meetup-og.",
+    "imageWidth": 704,
+    "imageHeight": 396
   },
   {
     "id": "aws-cloud-foundations-immersion-day-2025",
@@ -347,7 +419,13 @@
       "roleEvidencedInSource": true,
       "note": "The listing names him directly: \"Session 1: The 7 Rs: Your Cloud Migration Playbook. Speaker: Tarlan Huseynov, Senior DevOps Engineer at Opsfleet\". Role confirmed by the owner on 2026-11-29.",
       "roleConfirmedByOwner": "2026-11-29"
-    }
+    },
+    "image": "/images/events/aws-cloud-foundations-immersion-day-2025.webp",
+    "imageAlt": "Event artwork for AWS Cloud Foundations Immersion Day",
+    "imageSourceUrl": "https://secure.meetupstatic.com/photos/event/5/c/1/2/highres_529223570.jpeg",
+    "imageRightsNote": "Event artwork published by the organiser on Meetup, cached locally for display. Retrieved via meetup-og.",
+    "imageWidth": 704,
+    "imageHeight": 396
   },
   {
     "id": "aws-builder-cards-game-day-2025-07",
@@ -374,7 +452,13 @@
       "roleEvidencedInSource": false,
       "note": "Event, date and venue confirmed on Meetup. Role confirmed by the owner on 2026-11-29.",
       "roleConfirmedByOwner": "2026-11-29"
-    }
+    },
+    "image": "/images/events/aws-builder-cards-game-day-2025-07.webp",
+    "imageAlt": "Event artwork for AWS Builder Cards Game Day",
+    "imageSourceUrl": "https://secure.meetupstatic.com/photos/event/2/b/1/2/highres_528731026.jpeg",
+    "imageRightsNote": "Event artwork published by the organiser on Meetup, cached locally for display. Retrieved via meetup-og.",
+    "imageWidth": 704,
+    "imageHeight": 396
   },
   {
     "id": "aws-user-group-baku-kickoff-2025",
@@ -403,6 +487,12 @@
       "roleEvidencedInSource": false,
       "note": "The listing states \"the first-ever AWS User Group Baku Meetup\" and \"the official launch\", which corroborates the founder wording. Role confirmed by the owner on 2026-11-29.",
       "roleConfirmedByOwner": "2026-11-29"
-    }
+    },
+    "image": "/images/events/aws-user-group-baku-kickoff-2025.webp",
+    "imageAlt": "Event artwork for AWS User Group Baku: Chapter Kickoff",
+    "imageSourceUrl": "https://secure.meetupstatic.com/photos/event/7/f/c/4/highres_527912708.jpeg",
+    "imageRightsNote": "Event artwork published by the organiser on Meetup, cached locally for display. Retrieved via meetup-og.",
+    "imageWidth": 704,
+    "imageHeight": 396
   }
 ]
