@@ -25,7 +25,10 @@ const DIST = 'dist';
 const BUCKET = requireEnv('S3_BUCKET');
 const DISTRIBUTION = requireEnv('CLOUDFRONT_DISTRIBUTION_ID');
 const PREFIX = (process.env.S3_PREFIX ?? '').replace(/^\/+|\/+$/g, '');
-const SHA = process.env.GITHUB_SHA ?? 'local';
+// DEPLOY_SHA, not GITHUB_SHA: GITHUB_* names are reserved by Actions and a
+// workflow `env:` block cannot override them, so a rollback to an older
+// commit would otherwise stamp the version marker with main's HEAD.
+const SHA = process.env.DEPLOY_SHA ?? process.env.GITHUB_SHA ?? 'local';
 const RUN_ID = process.env.GITHUB_RUN_ID ?? '0';
 const DRY = process.argv.includes('--dry-run');
 
