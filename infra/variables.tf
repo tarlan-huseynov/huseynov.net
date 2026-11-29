@@ -34,6 +34,16 @@ variable "deploy_branch" {
   default     = "main"
 }
 
+variable "deploy_environment" {
+  description = <<-DESC
+    The GitHub environment the deploy job runs in. This determines the OIDC
+    subject GitHub issues. The environment itself must carry a deployment
+    branch policy restricting it to the deploy branch.
+  DESC
+  type        = string
+  default     = "production"
+}
+
 variable "site_prefixes" {
   description = <<-DESC
     Object key patterns the deploy role may write. The bucket also holds

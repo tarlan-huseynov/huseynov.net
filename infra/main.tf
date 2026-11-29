@@ -85,12 +85,21 @@ data "aws_iam_policy_document" "deploy_trust" {
       values   = ["sts.amazonaws.com"]
     }
 
-    # Exactly this repository, exactly this branch. No wildcards, no forks,
-    # no pull_request context, no repo:*.
+    # Exactly this repository, exactly this deployment context. No
+    # wildcards, no forks, no pull_request context, no repo:*.
+    #
+    # The deploy job runs in the `production` environment, so GitHub issues
+    # the subject as `...:environment:production`, NOT as
+    # `...:ref:refs/heads/main`. The branch is still enforced: the
+    # production environment carries a deployment branch policy that admits
+    # only `main`, so the environment subject cannot be obtained from any
+    # other branch. Both conditions must hold for a deploy to happen.
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${var.github_repository}:ref:refs/heads/${var.deploy_branch}"]
+      values = [
+        "repo:${var.github_repository}:environment:${var.deploy_environment}",
+      ]
     }
   }
 }
