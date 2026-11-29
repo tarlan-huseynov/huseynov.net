@@ -1,4 +1,5 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { z } from 'zod';
 import { file } from 'astro/loaders';
 
 /** Roles the contract permits. Attendance is not a contribution and is not here. */
@@ -13,7 +14,7 @@ const Role = z.enum([
 /** Keeps an unverified record out of the production build. */
 const PublicationStatus = z.enum(['draft', 'published']);
 
-const httpsUrl = z.string().url().refine((u) => u.startsWith('https://'), {
+const httpsUrl = z.url().refine((u) => u.startsWith('https://'), {
   message: 'Source URLs must be HTTPS',
 });
 
@@ -55,7 +56,7 @@ const credentials = defineCollection({
   loader: file('src/content/data/credentials.json'),
   schema: z.object({
     /** Credly badge assertion id. Stable, and the key the sync writes against. */
-    id: z.string().uuid(),
+    id: z.uuid(),
     name: z.string().min(1),
     issuer: z.string().min(1),
     image: z.string().nullable().default(null),
@@ -71,7 +72,7 @@ const credentials = defineCollection({
     /** Credly's own classification. Only 'Certification' reaches this grid. */
     typeCategory: z.string().nullable().default(null),
     /** Original Credly artwork URL, kept for attribution once cached locally. */
-    imageSource: z.string().url().nullable().default(null),
+    imageSource: z.url().nullable().default(null),
     lastSyncedAt: z.string().nullable().default(null),
     publicationStatus: PublicationStatus,
   }),

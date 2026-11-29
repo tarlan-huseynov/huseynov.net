@@ -193,9 +193,9 @@ const roles = [...new Set(past.flatMap((e) => e.roles))].sort();
   const filters = document.querySelector('[data-filters]');
   if (root && filters) {
     filters.removeAttribute('hidden');
-    const countEl = document.querySelector('[data-filter-count]');
-    const emptyEl = document.querySelector('[data-ledger-empty]');
-    const entries = Array.from(root.querySelectorAll('.entry'));
+    const countEl = document.querySelector<HTMLElement>('[data-filter-count]');
+    const emptyEl = document.querySelector<HTMLElement>('[data-ledger-empty]');
+    const entries = Array.from(root.querySelectorAll<HTMLElement>('.entry'));
 
     const params = new URLSearchParams(window.location.search);
     let role = params.get('role') ?? 'all';
