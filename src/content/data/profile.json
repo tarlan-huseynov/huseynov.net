@@ -9,11 +9,11 @@
     "width": 646,
     "height": 754,
     "alt": "Tarlan Huseynov outdoors on the Baku seafront, looking off to one side",
-    "note": "The only available photograph. Cropped and colour-corrected from the previous site's image; nothing added."
+    "note": "The only available photograph. Cropped and colour-corrected from the previous site’s image; nothing added."
   },
   "eyebrow": "Cloud engineering · Generative AI · Community",
   "heading": "Building reliable cloud platforms. Sharing what I learn.",
-  "intro": "I'm a Senior DevOps Engineer at Opsfleet, based in Baku. I work across AWS, Kubernetes, infrastructure automation and agentic AI, and I run AWS User Group Baku.",
+  "intro": "I’m a Senior DevOps Engineer at Opsfleet, based in Baku. I work across AWS, Kubernetes, infrastructure automation and agentic AI, and I run AWS User Group Baku.",
   "about": [
     "I build and operate cloud platforms, automate how software reaches production, and work on the infrastructure behind reliable systems. My work spans AWS, Kubernetes, Terraform, CI/CD and applied generative AI.",
     "Alongside engineering, I organize workshops, give talks, and bring people together through AWS User Group Baku. I care about making technical knowledge practical: something people can understand, try, and use in their own work."

@@ -40,7 +40,7 @@ const shown = recognition.filter((r) => r.publicationStatus === 'published');
           <p class="recognition__label">{r.label}</p>
           <p class="recognition__context mono">{r.context}</p>
           {r.evidenceUrl && (
-            <a class="recognition__verify link" href={r.evidenceUrl} rel="noopener">
+            <a class="recognition__verify link link--target" href={r.evidenceUrl} rel="noopener">
               Evidence<span class="visually-hidden"> for {r.label}</span>
             </a>
           )}

@@ -7,8 +7,8 @@ const commit = (process.env.GITHUB_SHA ?? 'local').slice(0, 7);
   <div class="shell">
     <div class="section-head"><h2 id="contact-heading">Get in touch</h2></div>
     <p class="section-intro">
-      The best way to reach me is email. If you're organizing something in Baku
-      or nearby, I'm usually up for it.
+      The best way to reach me is email. If you’re organizing something in Baku
+      or nearby, I’m usually up for it.
     </p>
 
     <a class="email" href={`mailto:${profile.email}`}>{profile.email}</a>
@@ -18,7 +18,7 @@ const commit = (process.env.GITHUB_SHA ?? 'local').slice(0, 7);
         <h3 class="mono">Profiles</h3>
         <ul role="list">
           {profile.profiles.map((p) => (
-            <li><a class="link" href={p.url} rel="me noopener">{p.label}</a></li>
+            <li><a class="link link--target" href={p.url} rel="me noopener">{p.label}</a></li>
           ))}
         </ul>
       </div>
@@ -26,7 +26,7 @@ const commit = (process.env.GITHUB_SHA ?? 'local').slice(0, 7);
         <h3 class="mono">AWS User Group Baku</h3>
         <ul role="list">
           {profile.community.map((p) => (
-            <li><a class="link" href={p.url} rel="noopener">{p.label}</a></li>
+            <li><a class="link link--target" href={p.url} rel="noopener">{p.label}</a></li>
           ))}
         </ul>
       </div>
@@ -60,7 +60,7 @@ const commit = (process.env.GITHUB_SHA ?? 'local').slice(0, 7);
 
   .links { margin-top: var(--s-12); display: flex; flex-wrap: wrap; gap: var(--s-12); }
   .links__group h3 { color: var(--faint); margin-bottom: var(--s-3); }
-  .links__group ul { display: grid; gap: var(--s-2); }
+  .links__group ul { display: grid; gap: var(--s-3); }
   .links__group a { font-size: var(--t-small); }
 
   .colophon {

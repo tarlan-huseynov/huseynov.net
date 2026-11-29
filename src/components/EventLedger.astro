@@ -26,10 +26,10 @@ const roles = [...new Set(past.flatMap((e) => e.roles))].sort();
   <div class="shell">
     <div class="section-head">
       <h2 id="community-heading">Community &amp; Speaking</h2>
-      <span class="mono tabular">{past.length} past</span>
+      <span class="mono tabular">{past.length}&nbsp;past</span>
     </div>
     <p class="section-intro">
-      Workshops, talks, and community events I've helped bring to life. Every entry
+      Workshops, talks, and community events I’ve helped bring to life. Every entry
       links to its source so you can check it.
     </p>
 
@@ -48,7 +48,7 @@ const roles = [...new Set(past.flatMap((e) => e.roles))].sort();
                 <p class="entry__roles mono">{e.roles.join(' · ')}</p>
                 <p class="entry__summary">{e.summary}</p>
                 <p class="entry__where">{e.online ? 'Online' : e.location}</p>
-                <a class="link entry__source" href={e.sourceUrl} rel="noopener">
+                <a class="link link--target entry__source" href={e.sourceUrl} rel="noopener">
                   {e.platform}<span class="visually-hidden"> listing for {e.title}</span>
                 </a>
               </div>
@@ -72,20 +72,20 @@ const roles = [...new Set(past.flatMap((e) => e.roles))].sort();
       <div class="filters" data-filters hidden>
         <fieldset class="filters__set">
           <legend class="mono">Role</legend>
-          <button type="button" class="chip is-on" data-filter-role="all">All</button>
+          <button type="button" class="chip is-on" aria-pressed="true" data-filter-role="all">All</button>
           {roles.map((r) => (
-            <button type="button" class="chip" data-filter-role={r}>{r}</button>
+            <button type="button" class="chip" aria-pressed="false" data-filter-role={r}>{r}</button>
           ))}
         </fieldset>
         <fieldset class="filters__set">
           <legend class="mono">Year</legend>
-          <button type="button" class="chip is-on" data-filter-year="all">All</button>
+          <button type="button" class="chip is-on" aria-pressed="true" data-filter-year="all">All</button>
           {years.map((y) => (
-            <button type="button" class="chip tabular" data-filter-year={y}>{y}</button>
+            <button type="button" class="chip tabular" aria-pressed="false" data-filter-year={y}>{y}</button>
           ))}
         </fieldset>
       </div>
-      <p class="filters__count mono" data-filter-count aria-live="polite"></p>
+      <p class="filters__count mono tabular" data-filter-count aria-live="polite"></p>
 
       <ol class="ledger" role="list" data-ledger>
         {past.map((e) => (
@@ -99,7 +99,7 @@ const roles = [...new Set(past.flatMap((e) => e.roles))].sort();
               <p class="entry__roles mono">{e.roles.join(' · ')}</p>
               <p class="entry__summary">{e.summary}</p>
               <p class="entry__where">{e.online ? 'Online' : e.location}</p>
-              <a class="link entry__source" href={e.sourceUrl} rel="noopener">
+              <a class="link link--target entry__source" href={e.sourceUrl} rel="noopener">
                 {e.platform}<span class="visually-hidden"> listing for {e.title}</span>
               </a>
             </div>
@@ -187,7 +187,8 @@ const roles = [...new Set(past.flatMap((e) => e.roles))].sort();
 </style>
 
 <script>
-  // Progressive enhancement only: the list is complete without this.
+  // Progressive enhancement only: the complete list is already in the DOM,
+  // so with JavaScript off every event stays visible and readable.
   const root = document.querySelector('[data-ledger]');
   const filters = document.querySelector('[data-filters]');
   if (root && filters) {
@@ -195,8 +196,27 @@ const roles = [...new Set(past.flatMap((e) => e.roles))].sort();
     const countEl = document.querySelector('[data-filter-count]');
     const emptyEl = document.querySelector('[data-ledger-empty]');
     const entries = Array.from(root.querySelectorAll('.entry'));
-    let role = 'all';
-    let year = 'all';
+
+    const params = new URLSearchParams(window.location.search);
+    let role = params.get('role') ?? 'all';
+    let year = params.get('year') ?? 'all';
+
+    const setPressed = (attr: string, value: string) => {
+      for (const btn of filters.querySelectorAll(`[${attr}]`)) {
+        const on = (btn.getAttribute(attr) ?? 'all') === value;
+        btn.classList.toggle('is-on', on);
+        btn.setAttribute('aria-pressed', String(on));
+      }
+    };
+
+    const syncUrl = () => {
+      const q = new URLSearchParams(window.location.search);
+      role === 'all' ? q.delete('role') : q.set('role', role);
+      year === 'all' ? q.delete('year') : q.set('year', year);
+      const qs = q.toString();
+      // A filtered view stays linkable and survives back/forward.
+      history.replaceState(null, '', qs ? `?${qs}${window.location.hash}` : window.location.pathname + window.location.hash);
+    };
 
     const apply = () => {
       let shown = 0;
@@ -209,30 +229,27 @@ const roles = [...new Set(past.flatMap((e) => e.roles))].sort();
       }
       if (countEl) {
         countEl.textContent = (role === 'all' && year === 'all')
-          ? '' : `${shown} of ${entries.length} shown`;
+          ? '' : `${shown}\u00a0of ${entries.length}\u00a0shown`;
       }
       if (emptyEl) emptyEl.hidden = shown !== 0;
+      setPressed('data-filter-role', role);
+      setPressed('data-filter-year', year);
+      syncUrl();
     };
 
     const bind = (attr: string, set: (v: string) => void) => {
       for (const btn of filters.querySelectorAll(`[${attr}]`)) {
-        btn.addEventListener('click', () => {
-          for (const sib of filters.querySelectorAll(`[${attr}]`)) sib.classList.remove('is-on');
-          btn.classList.add('is-on');
-          set(btn.getAttribute(attr) ?? 'all');
-          apply();
-        });
+        btn.addEventListener('click', () => { set(btn.getAttribute(attr) ?? 'all'); apply(); });
       }
     };
     bind('data-filter-role', (v) => { role = v; });
     bind('data-filter-year', (v) => { year = v; });
 
     document.querySelector('[data-filter-reset]')?.addEventListener('click', () => {
-      role = 'all'; year = 'all';
-      for (const b of filters.querySelectorAll('.chip')) b.classList.remove('is-on');
-      filters.querySelector('[data-filter-role="all"]')?.classList.add('is-on');
-      filters.querySelector('[data-filter-year="all"]')?.classList.add('is-on');
-      apply();
+      role = 'all'; year = 'all'; apply();
     });
+
+    // Restore a filtered view arrived at from a shared link.
+    if (role !== 'all' || year !== 'all') apply();
   }
 </script>

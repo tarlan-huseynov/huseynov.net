@@ -71,22 +71,27 @@ p { text-wrap: pretty; }
 .shell {
   max-width: var(--maxw);
   margin-inline: auto;
-  padding-inline: var(--gutter);
+  /* Respects the cutout in landscape on notched phones. */
+  padding-inline:
+    max(var(--gutter), env(safe-area-inset-left))
+    max(var(--gutter), env(safe-area-inset-right));
 }
 
 .skip-link {
   position: absolute;
   left: var(--s-4);
-  top: calc(-1 * var(--s-16));
+  top: var(--s-4);
   z-index: 100;
   background: var(--amber);
   color: var(--ink);
   padding: var(--s-3) var(--s-4);
   font-weight: 700;
   text-decoration: none;
-  transition: top var(--beat) var(--ease);
+  /* transform, not top: this stays on the compositor. */
+  transform: translateY(calc(-100% - var(--s-8)));
+  transition: transform var(--beat) var(--ease);
 }
-.skip-link:focus { top: var(--s-4); }
+.skip-link:focus { transform: translateY(0); }
 
 /* The governing rule. One axis; every section registers against it. */
 .section {
@@ -114,17 +119,42 @@ p { text-wrap: pretty; }
 }
 
 a { color: inherit; }
+
+/* Removes the double-tap zoom delay and the default iOS blue flash; the
+   amber hover and active states already provide the feedback. */
+a, button, summary {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Anchored sections must not land flush under their own rule. */
+:where([id]) { scroll-margin-top: var(--s-8); }
+
+/* WCAG 2.2 AA 2.5.8: a standalone link is a target, not running text. */
+.link--target {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
 .link {
+  position: relative;
   color: var(--offwhite);
   text-decoration: none;
-  background-image: linear-gradient(var(--amber), var(--amber));
-  background-size: 0% 1px;
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  transition: background-size var(--beat) var(--ease), color var(--beat) var(--ease);
   padding-bottom: 1px;
+  transition: color var(--beat) var(--ease);
 }
-.link:hover, .link:focus-visible { background-size: 100% 1px; color: var(--amber-bright); }
+.link::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: var(--amber);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--beat) var(--ease);
+}
+.link:hover, .link:focus-visible { color: var(--amber-bright); }
+.link:hover::after, .link:focus-visible::after { transform: scaleX(1); }
 
 /* Amber marks state, never importance. */
 .state {

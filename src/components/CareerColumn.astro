@@ -14,10 +14,11 @@ const earlier = roles.filter((r) => !r.current);
   <div class="shell">
     <div class="section-head"><h2 id="career-heading">Career</h2></div>
 
+    {current.length > 0 && (
     <ol class="career" role="list">
       {current.map((r) => (
         <li class="role role--current">
-          <span class="role__years mono tabular">{r.startDate}—now</span>
+          <span class="role__years mono tabular">{r.startDate}–now</span>
           <div>
             <h3 class="role__title">{r.role}</h3>
             <p class="role__org">{r.organization}{r.location && `, ${r.location}`}</p>
@@ -26,7 +27,9 @@ const earlier = roles.filter((r) => !r.current);
         </li>
       ))}
     </ol>
+    )}
 
+    {earlier.length > 0 && (
     <details class="earlier">
       <summary class="earlier__toggle">
         Earlier roles <span class="mono tabular">({earlier.length})</span>
@@ -34,7 +37,7 @@ const earlier = roles.filter((r) => !r.current);
       <ol class="career career--earlier" role="list">
         {earlier.map((r) => (
           <li class="role">
-            <span class="role__years mono tabular">{r.startDate}—{r.endDate}</span>
+            <span class="role__years mono tabular">{r.startDate}–{r.endDate}</span>
             <div>
               <h3 class="role__title">{r.role}</h3>
               <p class="role__org">{r.organization}{r.location && `, ${r.location}`}</p>
@@ -43,6 +46,7 @@ const earlier = roles.filter((r) => !r.current);
         ))}
       </ol>
     </details>
+    )}
   </div>
 </section>
 
