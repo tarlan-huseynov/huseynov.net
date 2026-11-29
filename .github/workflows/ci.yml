@@ -78,3 +78,10 @@ jobs:
 
       - name: Smoke check the built output
         run: node scripts/smoke-test.mjs http://127.0.0.1:4321
+
+      # Catches bugs only a real browser layout reveals, such as a filter
+      # that sets [hidden] on an element whose CSS declares a display value.
+      - name: Interaction and layout regression tests
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: npm run test:interactions http://127.0.0.1:4321

@@ -151,6 +151,10 @@ const roles = [...new Set(past.flatMap((e) => e.roles))].sort();
 
   .ledger { display: grid; gap: 0; }
 
+  /* An explicit display value beats the UA's [hidden] { display: none },
+     so the filter's hidden attribute needs this to actually hide a row. */
+  .entry[hidden] { display: none !important; }
+
   /* Entries are ledger rows, not cards. */
   .entry {
     display: grid;

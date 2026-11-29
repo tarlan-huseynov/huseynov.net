@@ -14,7 +14,8 @@
     "sync:credly": "node scripts/sync-credly.mjs",
     "sync:devto": "node scripts/sync-devto.mjs",
     "enrich:events": "node scripts/enrich-events.mjs",
-    "validate": "node scripts/validate-content.mjs"
+    "validate": "node scripts/validate-content.mjs",
+    "test:interactions": "node scripts/test-interactions.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
@@ -24,6 +25,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "puppeteer-core": "^24.9.0",
     "sharp": "^0.35.6",
     "typescript": "5.9.2"
   }
