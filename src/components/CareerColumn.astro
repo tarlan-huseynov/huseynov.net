@@ -1,0 +1,78 @@
+---
+import { getCollection } from 'astro:content';
+
+const all = await getCollection('career');
+const roles = all
+  .filter((r) => r.data.publicationStatus === 'published')
+  .map((r) => r.data)
+  .sort((a, b) => b.startDate.localeCompare(a.startDate));
+
+const current = roles.filter((r) => r.current);
+const earlier = roles.filter((r) => !r.current);
+---
+<section class="section" id="experiences" aria-labelledby="career-heading">
+  <div class="shell">
+    <div class="section-head"><h2 id="career-heading">Career</h2></div>
+
+    <ol class="career" role="list">
+      {current.map((r) => (
+        <li class="role role--current">
+          <span class="role__years mono tabular">{r.startDate}—now</span>
+          <div>
+            <h3 class="role__title">{r.role}</h3>
+            <p class="role__org">{r.organization}{r.location && `, ${r.location}`}</p>
+            {r.summary && <p class="role__summary">{r.summary}</p>}
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <details class="earlier">
+      <summary class="earlier__toggle">
+        Earlier roles <span class="mono tabular">({earlier.length})</span>
+      </summary>
+      <ol class="career career--earlier" role="list">
+        {earlier.map((r) => (
+          <li class="role">
+            <span class="role__years mono tabular">{r.startDate}—{r.endDate}</span>
+            <div>
+              <h3 class="role__title">{r.role}</h3>
+              <p class="role__org">{r.organization}{r.location && `, ${r.location}`}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </details>
+  </div>
+</section>
+
+<style>
+  .career { display: grid; gap: 0; border-top: 1px solid var(--slate-line); }
+  .role {
+    display: grid; gap: var(--s-1) var(--s-6);
+    padding-block: var(--s-4);
+    border-bottom: 1px solid var(--slate-line-dim);
+  }
+  @media (min-width: 40rem) { .role { grid-template-columns: 9rem minmax(0, 1fr); } }
+  .role__years { color: var(--faint); padding-top: 0.3rem; }
+  .role--current .role__years { color: var(--amber); }
+  .role__title { font-size: var(--t-entry); font-weight: 650; letter-spacing: -0.015em; }
+  .role__org { color: var(--muted); font-size: var(--t-small); margin-top: 2px; }
+  .role__summary { color: var(--muted); margin-top: var(--s-2); max-width: var(--measure); }
+
+  .earlier { margin-top: var(--s-8); }
+  .earlier__toggle {
+    cursor: pointer; color: var(--muted); min-height: 44px;
+    display: flex; align-items: center; gap: var(--s-2);
+    list-style: none;
+  }
+  .earlier__toggle::-webkit-details-marker { display: none; }
+  .earlier__toggle::before {
+    content: ''; width: 8px; height: 8px; flex: none;
+    border-right: 1px solid currentColor; border-bottom: 1px solid currentColor;
+    transform: rotate(45deg); transition: transform var(--beat) var(--ease);
+  }
+  .earlier[open] .earlier__toggle::before { transform: rotate(-135deg); }
+  .earlier__toggle:hover { color: var(--offwhite); }
+  .career--earlier { margin-top: var(--s-4); }
+</style>

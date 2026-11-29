@@ -1,0 +1,101 @@
+[
+  {
+    "id": "opsfleet",
+    "role": "Senior DevOps Engineer",
+    "organization": "Opsfleet",
+    "startDate": "2023",
+    "endDate": null,
+    "location": "Baku, Azerbaijan",
+    "summary": "AWS infrastructure, Kubernetes, Terraform, CI/CD and GitOps, with recent work on applied generative AI and agentic systems.",
+    "current": true,
+    "publicationStatus": "published"
+  },
+  {
+    "id": "allwhere",
+    "role": "Senior DevOps / Cloud Engineer",
+    "organization": "Allwhere",
+    "startDate": "2022",
+    "endDate": "2023",
+    "location": "United States, remote",
+    "summary": null,
+    "current": false,
+    "publicationStatus": "published"
+  },
+  {
+    "id": "camlin-group",
+    "role": "Principal DevOps Engineer",
+    "organization": "Camlin Group",
+    "startDate": "2021",
+    "endDate": "2022",
+    "location": "United Kingdom, remote",
+    "summary": null,
+    "current": false,
+    "publicationStatus": "published"
+  },
+  {
+    "id": "chi-software",
+    "role": "Lead DevOps Engineer",
+    "organization": "CHI Software",
+    "startDate": "2021",
+    "endDate": "2022",
+    "location": null,
+    "summary": null,
+    "current": false,
+    "publicationStatus": "published"
+  },
+  {
+    "id": "azintelecom",
+    "role": "Head of SRE Delivery Unit",
+    "organization": "AZINTELECOM DC Cloud, Ministry of Digital Development and Transport",
+    "startDate": "2020",
+    "endDate": "2021",
+    "location": "Baku, Azerbaijan",
+    "summary": null,
+    "current": false,
+    "publicationStatus": "published"
+  },
+  {
+    "id": "smartpay",
+    "role": "DevOps Engineer",
+    "organization": "Smartpay Payment Systems, Ministry of Digital Development and Transport",
+    "startDate": "2017",
+    "endDate": "2020",
+    "location": "Baku, Azerbaijan",
+    "summary": null,
+    "current": false,
+    "publicationStatus": "published"
+  },
+  {
+    "id": "eu-delegation",
+    "role": "Senior IT Engineer",
+    "organization": "European Union Delegation to Azerbaijan",
+    "startDate": "2016",
+    "endDate": "2017",
+    "location": "Baku, Azerbaijan",
+    "summary": null,
+    "current": false,
+    "publicationStatus": "published"
+  },
+  {
+    "id": "ateshgah",
+    "role": "IT Support and Maintenance",
+    "organization": "Ateshgah Insurance Company",
+    "startDate": "2015",
+    "endDate": "2016",
+    "location": "Baku, Azerbaijan",
+    "summary": null,
+    "current": false,
+    "publicationStatus": "published"
+  },
+  {
+    "id": "logix",
+    "role": "Administration and Software Support",
+    "organization": "Logix Software and Resource Planning",
+    "startDate": "2014",
+    "endDate": "2015",
+    "location": "Baku, Azerbaijan",
+    "summary": null,
+    "current": false,
+    "publicationStatus": "published"
+  }
+]

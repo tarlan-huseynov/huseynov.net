@@ -1,0 +1,72 @@
+---
+import profile from '../content/data/profile.json';
+const buildTime = new Date().toISOString();
+const commit = (process.env.GITHUB_SHA ?? 'local').slice(0, 7);
+---
+<footer class="section" id="contact" aria-labelledby="contact-heading">
+  <div class="shell">
+    <div class="section-head"><h2 id="contact-heading">Get in touch</h2></div>
+    <p class="section-intro">
+      The best way to reach me is email. If you're organizing something in Baku
+      or nearby, I'm usually up for it.
+    </p>
+
+    <a class="email" href={`mailto:${profile.email}`}>{profile.email}</a>
+
+    <div class="links">
+      <div class="links__group">
+        <h3 class="mono">Profiles</h3>
+        <ul role="list">
+          {profile.profiles.map((p) => (
+            <li><a class="link" href={p.url} rel="me noopener">{p.label}</a></li>
+          ))}
+        </ul>
+      </div>
+      <div class="links__group">
+        <h3 class="mono">AWS User Group Baku</h3>
+        <ul role="list">
+          {profile.community.map((p) => (
+            <li><a class="link" href={p.url} rel="noopener">{p.label}</a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <p class="colophon mono">
+      <span>© {new Date().getFullYear()} {profile.name}</span>
+      <span aria-hidden="true"> · </span>
+      <span>Built <time datetime={buildTime} class="tabular">{buildTime.slice(0, 10)}</time></span>
+      <span aria-hidden="true"> · </span>
+      <span class="tabular">{commit}</span>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .email {
+    display: inline-block;
+    margin-top: var(--s-6);
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1rem + 2.6vw, 2.75rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    color: var(--offwhite);
+    border-bottom: 2px solid var(--amber-dim);
+    transition: border-color var(--beat) var(--ease), color var(--beat) var(--ease);
+    word-break: break-word;
+  }
+  .email:hover { color: var(--amber-bright); border-color: var(--amber); }
+
+  .links { margin-top: var(--s-12); display: flex; flex-wrap: wrap; gap: var(--s-12); }
+  .links__group h3 { color: var(--faint); margin-bottom: var(--s-3); }
+  .links__group ul { display: grid; gap: var(--s-2); }
+  .links__group a { font-size: var(--t-small); }
+
+  .colophon {
+    margin-top: var(--s-16);
+    padding-top: var(--s-4);
+    border-top: 1px solid var(--slate-line-dim);
+    color: var(--faint);
+  }
+</style>

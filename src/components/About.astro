@@ -1,0 +1,33 @@
+---
+import profile from '../content/data/profile.json';
+---
+<section class="section" id="about" aria-labelledby="about-heading">
+  <div class="shell about">
+    <div class="about__prose">
+      <div class="section-head"><h2 id="about-heading">What I work on</h2></div>
+      {profile.about.map((p) => <p class="about__para">{p}</p>)}
+    </div>
+    <ul class="focus" role="list">
+      {profile.focusAreas.map((f) => (
+        <li class="focus__item">
+          <h3 class="focus__title">{f.title}</h3>
+          <p class="focus__detail">{f.detail}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .about { display: grid; gap: var(--s-12); }
+  @media (min-width: 60rem) {
+    .about { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-16); }
+  }
+  .about__para { color: var(--muted); max-width: var(--measure); }
+  .about__para + .about__para { margin-top: var(--s-4); }
+
+  .focus { display: grid; gap: 0; border-top: 1px solid var(--slate-line); }
+  .focus__item { padding-block: var(--s-4); border-bottom: 1px solid var(--slate-line-dim); }
+  .focus__title { font-size: 1rem; font-weight: 650; }
+  .focus__detail { margin-top: var(--s-1); color: var(--muted); font-size: var(--t-small); }
+</style>

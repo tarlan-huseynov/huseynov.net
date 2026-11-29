@@ -1,0 +1,84 @@
+{
+  "name": "Tarlan Huseynov",
+  "role": "Senior DevOps Engineer",
+  "organization": "Opsfleet",
+  "location": "Baku, Azerbaijan",
+  "email": "tarlan@huseynov.net",
+  "portrait": {
+    "src": "/images/portrait.webp",
+    "src2x": "/images/portrait@2x.webp",
+    "width": 646,
+    "height": 754,
+    "alt": "Tarlan Huseynov outdoors on the Baku seafront, looking off to one side",
+    "note": "The only available photograph. Cropped and colour-corrected from the previous site's image; nothing added."
+  },
+  "eyebrow": "Cloud engineering · Generative AI · Community",
+  "heading": "Building reliable cloud platforms. Sharing what I learn.",
+  "intro": "I'm a Senior DevOps Engineer at Opsfleet, based in Baku. I work across AWS, Kubernetes, infrastructure automation and agentic AI, and I run AWS User Group Baku.",
+  "about": [
+    "I build and operate cloud platforms, automate how software reaches production, and work on the infrastructure behind reliable systems. My work spans AWS, Kubernetes, Terraform, CI/CD and applied generative AI.",
+    "Alongside engineering, I organize workshops, give talks, and bring people together through AWS User Group Baku. I care about making technical knowledge practical: something people can understand, try, and use in their own work."
+  ],
+  "focusAreas": [
+    {
+      "title": "Cloud platforms",
+      "detail": "AWS infrastructure, networking, and the operational work that keeps it reliable."
+    },
+    {
+      "title": "Kubernetes and delivery",
+      "detail": "Container platforms, GitOps, CI/CD pipelines, and the path from commit to production."
+    },
+    {
+      "title": "Infrastructure as code",
+      "detail": "Terraform and automation, so environments are reproducible rather than remembered."
+    },
+    {
+      "title": "Applied generative AI",
+      "detail": "Agentic systems and AI workloads built on AWS, with the same operational standards as anything else in production."
+    }
+  ],
+  "profiles": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/WarDove",
+      "handle": "WarDove"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/tarlanhuseynov/",
+      "handle": "tarlanhuseynov"
+    },
+    {
+      "label": "dev.to",
+      "url": "https://dev.to/wardove",
+      "handle": "wardove"
+    },
+    {
+      "label": "X",
+      "url": "https://x.com/tnhuseynov",
+      "handle": "tnhuseynov"
+    },
+    {
+      "label": "Credly",
+      "url": "https://www.credly.com/users/tarlan-huseynov/badges",
+      "handle": "tarlan-huseynov"
+    }
+  ],
+  "community": [
+    {
+      "label": "Meetup",
+      "url": "https://www.meetup.com/aws-baku/",
+      "handle": "aws-baku"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/company/aws-baku/",
+      "handle": "aws-baku"
+    },
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/awsbaku",
+      "handle": "awsbaku"
+    }
+  ]
+}

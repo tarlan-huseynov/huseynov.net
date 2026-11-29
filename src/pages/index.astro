@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import EventLedger from '../components/EventLedger.astro';
+import CredentialRegistry from '../components/CredentialRegistry.astro';
+import CareerColumn from '../components/CareerColumn.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
+<Base
+  title="Tarlan Huseynov — Senior DevOps Engineer, Baku"
+  description="Senior DevOps Engineer at Opsfleet in Baku. AWS infrastructure, Kubernetes, Terraform and applied generative AI, and founder of AWS User Group Baku."
+  path="/"
+>
+  <Hero />
+  <main id="main">
+    <EventLedger />
+    <About />
+    <CredentialRegistry />
+    <CareerColumn />
+  </main>
+  <SiteFooter />
+</Base>

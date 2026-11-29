@@ -1,0 +1,38 @@
+[
+  {
+    "id": "aws-community-builder",
+    "label": "AWS Community Builder",
+    "kind": "membership",
+    "context": "Generative AI focus",
+    "evidenceUrl": "https://aws.amazon.com/developer/community/community-builders/",
+    "evidenceNote": "Programme membership. Distinct from AWS employment and from any certification.",
+    "publicationStatus": "published"
+  },
+  {
+    "id": "aws-user-group-baku-founder",
+    "label": "Founder, AWS User Group Baku",
+    "kind": "community-role",
+    "context": "Launched May 2025",
+    "evidenceUrl": "https://www.meetup.com/aws-baku/events/307780782/",
+    "evidenceNote": "The kickoff listing describes itself as the first-ever AWS User Group Baku meetup and the official launch of the community.",
+    "publicationStatus": "published"
+  },
+  {
+    "id": "aws-golden-jacket",
+    "label": "AWS Golden Jacket",
+    "kind": "recognition",
+    "context": "All 12 AWS certifications held",
+    "evidenceUrl": "https://www.credly.com/users/tarlan-huseynov/badges",
+    "evidenceNote": "Recognition, not a certification. The twelve AWS certifications it reflects are listed individually below and each verifies independently.",
+    "publicationStatus": "published"
+  },
+  {
+    "id": "kubestronaut",
+    "label": "Kubestronaut",
+    "kind": "recognition",
+    "context": "CNCF, awarded May 2024",
+    "evidenceUrl": "https://www.credly.com/badges/fb32c4ff-68c5-437b-9801-294430053b93",
+    "evidenceNote": "CNCF recognition for holding all five Kubernetes certifications. Recorded as a recognition rather than a certification in its own right.",
+    "publicationStatus": "published"
+  }
+]

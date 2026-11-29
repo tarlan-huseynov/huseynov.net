@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found — Tarlan Huseynov" description="That page does not exist." path="/404" noindex>
+  <main id="main" class="shell notfound">
+    <h1>404</h1>
+    <p>That page doesn't exist. It may have been part of the previous version of this site.</p>
+    <a class="link" href="/">Back to the homepage</a>
+  </main>
+</Base>
+
+<style>
+  .notfound { padding-block: clamp(5rem, 3rem + 10vw, 12rem); max-width: var(--measure); }
+  .notfound h1 {
+    font-size: var(--t-stage);
+    line-height: var(--lh-tight);
+    letter-spacing: var(--tracking-stage);
+    font-variation-settings: 'wdth' 120;
+    color: var(--amber);
+  }
+  .notfound p { margin-block: var(--s-6); color: var(--muted); }
+</style>

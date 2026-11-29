@@ -1,0 +1,156 @@
+---
+import profile from '../content/data/profile.json';
+import recognition from '../content/data/recognition.json';
+
+const shown = recognition.filter((r) => r.publicationStatus === 'published');
+---
+<header class="hero">
+  <div class="shell hero__shell">
+    <div class="hero__top">
+      <div class="hero__type">
+        <h1 class="hero__name">{profile.name}</h1>
+        <p class="hero__role mono">
+          {profile.role} at {profile.organization} · {profile.location}
+        </p>
+        <p class="hero__intro">{profile.intro}</p>
+        <div class="hero__actions">
+          <a class="action action--primary" href="#community">See the community work</a>
+          <a class="action" href="#about">What I work on</a>
+        </div>
+      </div>
+
+      <figure class="hero__portrait">
+        <img
+          src={profile.portrait.src}
+          srcset={`${profile.portrait.src} 1x, ${profile.portrait.src2x} 2x`}
+          width={profile.portrait.width}
+          height={profile.portrait.height}
+          alt={profile.portrait.alt}
+          fetchpriority="high"
+          decoding="async"
+        />
+      </figure>
+    </div>
+
+    <!-- The recognition row: four distinct kinds of record, never blended. -->
+    <ul class="recognition" role="list">
+      {shown.map((r) => (
+        <li class="recognition__item">
+          <p class="recognition__label">{r.label}</p>
+          <p class="recognition__context mono">{r.context}</p>
+          {r.evidenceUrl && (
+            <a class="recognition__verify link" href={r.evidenceUrl} rel="noopener">
+              Evidence<span class="visually-hidden"> for {r.label}</span>
+            </a>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+</header>
+
+<style>
+  .hero { padding-block: clamp(2.5rem, 1rem + 6vw, 6rem) var(--section-gap); }
+  /* The governing rule, on the content edge so the page registers against it. */
+  .hero__shell { position: relative; }
+  .hero__shell::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    left: calc(var(--gutter) - var(--s-4));
+    width: 1px;
+    background: linear-gradient(var(--amber) 0%, var(--amber-dim) 30%, var(--slate-line) 70%, transparent 100%);
+  }
+  @media (max-width: 45.999rem) { .hero__shell::before { display: none; } }
+
+  .hero__top {
+    display: grid;
+    gap: clamp(2rem, 1rem + 4vw, 3.5rem);
+    grid-template-columns: 1fr;
+    align-items: end;
+  }
+  @media (min-width: 62rem) {
+    .hero__top { grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.9fr); }
+  }
+
+  .hero__name {
+    font-size: var(--t-stage);
+    line-height: var(--lh-tight);
+    letter-spacing: var(--tracking-stage);
+    font-variation-settings: 'wdth' 118;
+    text-transform: uppercase;
+  }
+  .hero__role { margin-top: var(--s-4); color: var(--muted); }
+  .hero__intro {
+    margin-top: var(--s-6);
+    max-width: 44ch;
+    font-size: clamp(1.05rem, 1rem + 0.4vw, 1.2rem);
+  }
+
+  .hero__actions { margin-top: var(--s-8); display: flex; flex-wrap: wrap; gap: var(--s-3); }
+  .action {
+    display: inline-flex; align-items: center;
+    min-height: 44px; padding: var(--s-3) var(--s-6);
+    border: 1px solid var(--slate-line); border-radius: var(--radius);
+    text-decoration: none; font-weight: 600;
+    transition: border-color var(--beat) var(--ease), background-color var(--beat) var(--ease),
+                color var(--beat) var(--ease), transform var(--beat-half) var(--ease);
+  }
+  .action:hover { border-color: var(--muted); }
+  .action:active { transform: translateY(1px); }
+  .action--primary { background: var(--amber); border-color: var(--amber); color: var(--ink); }
+  .action--primary:hover { background: var(--amber-bright); border-color: var(--amber-bright); }
+
+  .hero__portrait {
+    margin: 0;
+    border: 1px solid var(--slate-line);
+    background: var(--ink-raised);
+    max-width: 20rem;
+    overflow: hidden;
+  }
+  @media (min-width: 62rem) { .hero__portrait { justify-self: end; max-width: none; } }
+  .hero__portrait img { width: 100%; height: auto; }
+
+  /* Four records read across one row, never opened individually. */
+  .recognition {
+    margin-top: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--amber-dim);
+  }
+  @media (min-width: 46rem) {
+    .recognition { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 72rem) {
+    .recognition { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .recognition__item {
+    display: flex;
+    flex-direction: column;
+    padding: var(--s-4) var(--s-4) var(--s-4) 0;
+    border-bottom: 1px solid var(--slate-line-dim);
+  }
+  @media (min-width: 46rem) {
+    .recognition__item { border-bottom: 0; padding-right: var(--s-6); }
+    .recognition__item + .recognition__item { border-left: 1px solid var(--slate-line-dim); padding-left: var(--s-6); }
+  }
+  @media (min-width: 46rem) and (max-width: 71.999rem) {
+    .recognition__item:nth-child(odd) { border-left: 0; padding-left: 0; }
+    .recognition__item:nth-child(-n+2) { border-bottom: 1px solid var(--slate-line-dim); padding-bottom: var(--s-6); }
+    .recognition__item:nth-child(n+3) { padding-top: var(--s-6); }
+  }
+  .recognition__label {
+    font-family: var(--font-display);
+    font-size: 1rem; font-weight: 650; letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+  .recognition__context { margin-top: var(--s-2); color: var(--faint); }
+  /* Pushed to the cell's foot so all four read along one line. */
+  .recognition__verify {
+    align-self: flex-start;
+    margin-top: auto;
+    padding-top: var(--s-4);
+    font-size: var(--t-small);
+    color: var(--muted);
+  }
+</style>

@@ -1,0 +1,234 @@
+---
+import { getCollection } from 'astro:content';
+
+const all = await getCollection('events');
+// Drafts never reach production. Past vs upcoming is derived from the date,
+// never hand-maintained.
+const published = all
+  .filter((e) => e.data.publicationStatus === 'published')
+  .map((e) => e.data)
+  .sort((a, b) => b.startDate.localeCompare(a.startDate));
+
+const now = Date.now();
+const upcoming = published.filter((e) => new Date(e.startDate).getTime() > now)
+  .sort((a, b) => a.startDate.localeCompare(b.startDate));
+const past = published.filter((e) => new Date(e.startDate).getTime() <= now);
+
+const fmt = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-GB', {
+    day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Asia/Baku',
+  });
+
+const years = [...new Set(past.map((e) => e.startDate.slice(0, 4)))].sort().reverse();
+const roles = [...new Set(past.flatMap((e) => e.roles))].sort();
+---
+<section class="section" id="community" aria-labelledby="community-heading">
+  <div class="shell">
+    <div class="section-head">
+      <h2 id="community-heading">Community &amp; Speaking</h2>
+      <span class="mono tabular">{past.length} past</span>
+    </div>
+    <p class="section-intro">
+      Workshops, talks, and community events I've helped bring to life. Every entry
+      links to its source so you can check it.
+    </p>
+
+    {upcoming.length > 0 && (
+      <div class="ledger-group">
+        <h3 class="ledger-group__title mono">Upcoming</h3>
+        <ol class="ledger" role="list">
+          {upcoming.map((e) => (
+            <li class="entry entry--upcoming">
+              <div class="entry__meta">
+                <time class="entry__date mono tabular" datetime={e.startDate}>{fmt(e.startDate)}</time>
+                <span class="state state--upcoming">Upcoming</span>
+              </div>
+              <div class="entry__body">
+                <h4 class="entry__title">{e.title}</h4>
+                <p class="entry__roles mono">{e.roles.join(' · ')}</p>
+                <p class="entry__summary">{e.summary}</p>
+                <p class="entry__where">{e.online ? 'Online' : e.location}</p>
+                <a class="link entry__source" href={e.sourceUrl} rel="noopener">
+                  {e.platform}<span class="visually-hidden"> listing for {e.title}</span>
+                </a>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    )}
+
+    <div class="ledger-group">
+      {upcoming.length > 0 && <h3 class="ledger-group__title mono">Past</h3>}
+
+      <!--
+        Filters enhance a list that is already complete and readable in the
+        DOM. With JavaScript off, every entry stays visible.
+      -->
+      <div class="filters" data-filters hidden>
+        <fieldset class="filters__set">
+          <legend class="mono">Role</legend>
+          <button type="button" class="chip is-on" data-filter-role="all">All</button>
+          {roles.map((r) => (
+            <button type="button" class="chip" data-filter-role={r}>{r}</button>
+          ))}
+        </fieldset>
+        <fieldset class="filters__set">
+          <legend class="mono">Year</legend>
+          <button type="button" class="chip is-on" data-filter-year="all">All</button>
+          {years.map((y) => (
+            <button type="button" class="chip tabular" data-filter-year={y}>{y}</button>
+          ))}
+        </fieldset>
+      </div>
+      <p class="filters__count mono" data-filter-count aria-live="polite"></p>
+
+      <ol class="ledger" role="list" data-ledger>
+        {past.map((e) => (
+          <li class:list={['entry', e.featured && 'entry--featured']}
+              data-roles={e.roles.join('|')} data-year={e.startDate.slice(0, 4)}>
+            <div class="entry__meta">
+              <time class="entry__date mono tabular" datetime={e.startDate}>{fmt(e.startDate)}</time>
+            </div>
+            <div class="entry__body">
+              <h4 class="entry__title">{e.title}</h4>
+              <p class="entry__roles mono">{e.roles.join(' · ')}</p>
+              <p class="entry__summary">{e.summary}</p>
+              <p class="entry__where">{e.online ? 'Online' : e.location}</p>
+              <a class="link entry__source" href={e.sourceUrl} rel="noopener">
+                {e.platform}<span class="visually-hidden"> listing for {e.title}</span>
+              </a>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="ledger__empty" data-ledger-empty hidden>
+        No events match those filters. <button type="button" class="link" data-filter-reset>Show all</button>
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ledger-group + .ledger-group { margin-top: var(--s-12); }
+  .ledger-group__title {
+    margin-bottom: var(--s-4);
+    padding-bottom: var(--s-2);
+    border-bottom: 1px solid var(--slate-line);
+    color: var(--muted);
+  }
+
+  .ledger { display: grid; gap: 0; }
+
+  /* Entries are ledger rows, not cards. */
+  .entry {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--s-2) var(--s-6);
+    padding-block: var(--s-6);
+    border-bottom: 1px solid var(--slate-line-dim);
+  }
+  .entry:first-child { border-top: 1px solid var(--slate-line); }
+  @media (min-width: 48rem) {
+    .entry { grid-template-columns: 11rem minmax(0, 1fr); }
+  }
+
+  .entry__meta { display: flex; align-items: baseline; gap: var(--s-3); flex-wrap: wrap; }
+  .entry__date { color: var(--faint); padding-top: 0.35rem; }
+
+  .entry__title {
+    font-family: var(--font-display);
+    font-size: var(--t-entry);
+    font-weight: 650;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+  .entry__roles { margin-top: var(--s-2); color: var(--amber); }
+  .entry__summary { margin-top: var(--s-3); color: var(--muted); max-width: var(--measure); }
+  .entry__where { margin-top: var(--s-2); color: var(--faint); font-size: var(--t-small); }
+  .entry__source { display: inline-block; margin-top: var(--s-3); font-size: var(--t-small); color: var(--muted); }
+
+  /* Pacing: a dense run of entries earns a louder one. Featured events are
+     the downbeats of this section, not a different kind of card. */
+  .entry--featured { padding-block: var(--s-8); }
+  .entry--featured .entry__title {
+    font-size: clamp(1.35rem, 1.1rem + 1.1vw, 2rem);
+    font-variation-settings: 'wdth' 112;
+    letter-spacing: -0.025em;
+  }
+  .entry--featured .entry__summary { color: var(--offwhite); font-size: 1.05rem; }
+  .entry--featured .entry__date { color: var(--muted); }
+
+  .filters { display: flex; flex-wrap: wrap; gap: var(--s-6); margin-bottom: var(--s-6); }
+  .filters__set { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
+  .filters__set legend { float: left; margin-right: var(--s-3); padding: 0; color: var(--faint); }
+  .filters__count { color: var(--faint); margin-bottom: var(--s-4); min-height: 1.2em; }
+
+  .chip {
+    min-height: 44px;
+    padding: var(--s-2) var(--s-4);
+    background: transparent;
+    border: 1px solid var(--slate-line);
+    border-radius: var(--radius);
+    color: var(--muted);
+    font-size: var(--t-small);
+    cursor: pointer;
+    transition: border-color var(--beat) var(--ease), color var(--beat) var(--ease);
+  }
+  .chip:hover { border-color: var(--muted); color: var(--offwhite); }
+  .chip.is-on { border-color: var(--amber); color: var(--amber); }
+
+  .ledger__empty { margin-top: var(--s-6); color: var(--muted); }
+  .ledger__empty button { background: none; border: 0; cursor: pointer; padding: 0; }
+</style>
+
+<script>
+  // Progressive enhancement only: the list is complete without this.
+  const root = document.querySelector('[data-ledger]');
+  const filters = document.querySelector('[data-filters]');
+  if (root && filters) {
+    filters.removeAttribute('hidden');
+    const countEl = document.querySelector('[data-filter-count]');
+    const emptyEl = document.querySelector('[data-ledger-empty]');
+    const entries = Array.from(root.querySelectorAll('.entry'));
+    let role = 'all';
+    let year = 'all';
+
+    const apply = () => {
+      let shown = 0;
+      for (const el of entries) {
+        const roles = (el.getAttribute('data-roles') ?? '').split('|');
+        const y = el.getAttribute('data-year');
+        const ok = (role === 'all' || roles.includes(role)) && (year === 'all' || y === year);
+        el.hidden = !ok;
+        if (ok) shown += 1;
+      }
+      if (countEl) {
+        countEl.textContent = (role === 'all' && year === 'all')
+          ? '' : `${shown} of ${entries.length} shown`;
+      }
+      if (emptyEl) emptyEl.hidden = shown !== 0;
+    };
+
+    const bind = (attr: string, set: (v: string) => void) => {
+      for (const btn of filters.querySelectorAll(`[${attr}]`)) {
+        btn.addEventListener('click', () => {
+          for (const sib of filters.querySelectorAll(`[${attr}]`)) sib.classList.remove('is-on');
+          btn.classList.add('is-on');
+          set(btn.getAttribute(attr) ?? 'all');
+          apply();
+        });
+      }
+    };
+    bind('data-filter-role', (v) => { role = v; });
+    bind('data-filter-year', (v) => { year = v; });
+
+    document.querySelector('[data-filter-reset]')?.addEventListener('click', () => {
+      role = 'all'; year = 'all';
+      for (const b of filters.querySelectorAll('.chip')) b.classList.remove('is-on');
+      filters.querySelector('[data-filter-role="all"]')?.classList.add('is-on');
+      filters.querySelector('[data-filter-year="all"]')?.classList.add('is-on');
+      apply();
+    });
+  }
+</script>

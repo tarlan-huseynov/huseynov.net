@@ -1,0 +1,61 @@
+---
+import '@fontsource-variable/archivo';
+import '@fontsource-variable/martian-mono';
+import '../styles/global.css';
+import profile from '../content/data/profile.json';
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  noindex?: boolean;
+}
+
+const { title, description, path = '/', noindex = false } = Astro.props;
+const site = 'https://huseynov.net';
+const canonical = `${site}${path === '/' ? '' : path}`;
+
+// Person structured data, built only from facts verified during this build.
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.role,
+  worksFor: { '@type': 'Organization', name: profile.organization },
+  address: { '@type': 'PostalAddress', addressLocality: 'Baku', addressCountry: 'AZ' },
+  email: `mailto:${profile.email}`,
+  url: site,
+  image: `${site}${profile.portrait.src}`,
+  sameAs: [...profile.profiles.map((p) => p.url)],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+
+    <link rel="icon" href="/images/favicon.png" type="image/png" />
+    <meta name="theme-color" content="#0d1014" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`${site}${profile.portrait.src}`} />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <set:html value={`<script type="application/ld+json">${JSON.stringify(personLd)}</script>`} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <slot />
+  </body>
+</html>
