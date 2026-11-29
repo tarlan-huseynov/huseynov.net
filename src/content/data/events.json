@@ -5,9 +5,15 @@
     "startDate": "2026-11-27T19:00:00+04:00",
     "endDate": "2026-11-27T20:30:00+04:00",
     "location": "25 Hüseyn Cavid Prospekti, Baku, Azerbaijan",
-    "roles": ["Speaker"],
+    "roles": [
+      "Speaker"
+    ],
     "summary": "Walked through taking a commit all the way to a running AWS deployment with GitHub Actions. Co-hosted by AWS User Group Baku and the Azerbaijan GitHub Community.",
-    "topics": ["GitHub Actions", "CI/CD", "AWS"],
+    "topics": [
+      "GitHub Actions",
+      "CI/CD",
+      "AWS"
+    ],
     "sourceUrl": "https://luhive.com/c/azerbaijan-github-community/code-busters-worksop-from-commit-to-aws-cloud-powered-by-git",
     "platform": "Luhive",
     "featured": true,
@@ -16,7 +22,8 @@
       "sourceUrl": "https://luhive.com/c/azerbaijan-github-community/code-busters-worksop-from-commit-to-aws-cloud-powered-by-git",
       "checkedAt": "2026-11-29",
       "roleEvidencedInSource": false,
-      "note": "Event and date confirmed on luhive. Owner states speaker role; not stated in the listing itself."
+      "note": "Event and date confirmed on luhive. Owner states speaker role; not stated in the listing itself. Role confirmed by the owner on 2026-11-29.",
+      "roleConfirmedByOwner": "2026-11-29"
     }
   },
   {
@@ -25,9 +32,15 @@
     "startDate": "2026-11-14T13:00:00+04:00",
     "endDate": "2026-11-14T16:00:00+04:00",
     "location": "89 Atatürk prospekti, Baku, Azerbaijan",
-    "roles": ["Speaker"],
+    "roles": [
+      "Speaker"
+    ],
     "summary": "Traced AWS compute from virtual machines through to the infrastructure behind current AI workloads, for the AWS Student Builder Group at Odlar Yurdu University.",
-    "topics": ["AWS", "Compute", "Generative AI"],
+    "topics": [
+      "AWS",
+      "Compute",
+      "Generative AI"
+    ],
     "sourceUrl": "https://luhive.com/c/aws-oyu/aws-compute-from-virtual-machines-to-the-age",
     "platform": "Luhive",
     "featured": false,
@@ -36,7 +49,8 @@
       "sourceUrl": "https://luhive.com/c/aws-oyu/aws-compute-from-virtual-machines-to-the-age",
       "checkedAt": "2026-11-29",
       "roleEvidencedInSource": false,
-      "note": "Confirmed as a past event on luhive. Resolves the contract's unverified 2026-11-14 candidate."
+      "note": "Confirmed as a past event on luhive. Resolves the contract's unverified 2026-11-14 candidate. Role confirmed by the owner on 2026-11-29.",
+      "roleConfirmedByOwner": "2026-11-29"
     }
   },
   {
@@ -45,9 +59,15 @@
     "startDate": "2026-10-17T11:30:00+04:00",
     "endDate": null,
     "location": "Holberton School Azerbaijan, 89 Ataturk avenue, Baku, Azerbaijan",
-    "roles": ["Organizer"],
-    "summary": "Organized a competition where teams built autonomous AI agents that played 5v5 football, making real-time decisions across a two-league tournament.",
-    "topics": ["Agentic AI", "AWS", "Competition"],
+    "roles": [
+      "Moderator"
+    ],
+    "summary": "Hosted the competition, where teams built autonomous AI agents that played 5v5 football, making real-time decisions across a two-league tournament.",
+    "topics": [
+      "Agentic AI",
+      "AWS",
+      "Competition"
+    ],
     "sourceUrl": "https://www.meetup.com/aws-baku/events/316811025/",
     "platform": "Meetup",
     "featured": true,
@@ -56,7 +76,8 @@
       "sourceUrl": "https://www.meetup.com/aws-baku/events/316811025/",
       "checkedAt": "2026-11-29",
       "roleEvidencedInSource": false,
-      "note": "Event, date and venue confirmed on Meetup."
+      "note": "Event, date and venue confirmed on Meetup. Role confirmed by the owner on 2026-11-29.",
+      "roleConfirmedByOwner": "2026-11-29"
     }
   },
   {
@@ -65,9 +86,15 @@
     "startDate": "2026-06-06T13:00:00+04:00",
     "endDate": null,
     "location": "Holberton School Azerbaijan, 89 Ataturk avenue, Baku, Azerbaijan",
-    "roles": ["Organizer"],
-    "summary": "Ran a hands-on workshop on Amazon Bedrock AgentCore covering agent runtimes, memory and context handling, gateways and identity, and MCP integrations. Led by AWS specialists with the AWS UG Baku community team.",
-    "topics": ["Amazon Bedrock", "Agentic AI", "MCP"],
+    "roles": [
+      "Speaker"
+    ],
+    "summary": "Presented on Amazon Bedrock AgentCore, covering agent runtimes, memory and context handling, gateways and identity, and MCP integrations, alongside AWS specialists.",
+    "topics": [
+      "Amazon Bedrock",
+      "Agentic AI",
+      "MCP"
+    ],
     "sourceUrl": "https://www.meetup.com/aws-baku/events/314944685/",
     "platform": "Meetup",
     "featured": true,
@@ -76,7 +103,8 @@
       "sourceUrl": "https://www.meetup.com/aws-baku/events/314944685/",
       "checkedAt": "2026-11-29",
       "roleEvidencedInSource": false,
-      "note": "Listing names Daz Akbarov, Almas Moldakanov and Mahir Garibli as leading the session, with the AWS UG Baku community team."
+      "note": "Listing names Daz Akbarov, Almas Moldakanov and Mahir Garibli as leading the session, with the AWS UG Baku community team. Role confirmed by the owner on 2026-11-29.",
+      "roleConfirmedByOwner": "2026-11-29"
     }
   },
   {
@@ -85,9 +113,14 @@
     "startDate": "2026-05-30T13:00:00+04:00",
     "endDate": null,
     "location": "Holberton School Azerbaijan, 89 Ataturk avenue, Baku, Azerbaijan",
-    "roles": ["Organizer"],
+    "roles": [
+      "Organizer"
+    ],
     "summary": "Ran a hands-on day covering core AWS services and cloud foundations through practical exercises in live AWS environments.",
-    "topics": ["AWS", "Cloud Foundations"],
+    "topics": [
+      "AWS",
+      "Cloud Foundations"
+    ],
     "sourceUrl": "https://www.meetup.com/aws-baku/events/314835444/",
     "platform": "Meetup",
     "featured": false,
@@ -96,7 +129,8 @@
       "sourceUrl": "https://www.meetup.com/aws-baku/events/314835444/",
       "checkedAt": "2026-11-29",
       "roleEvidencedInSource": false,
-      "note": "Event, date and venue confirmed on Meetup."
+      "note": "Event, date and venue confirmed on Meetup. Role confirmed by the owner on 2026-11-29.",
+      "roleConfirmedByOwner": "2026-11-29"
     }
   },
   {
@@ -105,9 +139,14 @@
     "startDate": "2026-04-25T11:00:00+04:00",
     "endDate": "2026-04-25T14:00:00+04:00",
     "location": "United Coffee Beans, Baku, Azerbaijan",
-    "roles": ["Organizer"],
-    "summary": "Second HackCafe session: a short build-and-demo morning for experienced engineers, with AWS credits provided for participants to deploy on the spot.",
-    "topics": ["Community", "Hands-on building"],
+    "roles": [
+      "Moderator"
+    ],
+    "summary": "Hosted the second HackCafe session: a short build-and-demo morning for experienced engineers, with AWS credits provided for participants to deploy on the spot.",
+    "topics": [
+      "Community",
+      "Hands-on building"
+    ],
     "sourceUrl": "https://luhive.com/c/aws-baku/hackcafe-april-edition",
     "platform": "Luhive",
     "featured": false,
@@ -116,7 +155,8 @@
       "sourceUrl": "https://luhive.com/c/aws-baku/hackcafe-april-edition",
       "checkedAt": "2026-11-29",
       "roleEvidencedInSource": false,
-      "note": "Confirmed as a past event on luhive. Not present in the contract's candidate list."
+      "note": "Confirmed as a past event on luhive. Not present in the contract's candidate list. Role confirmed by the owner on 2026-11-29.",
+      "roleConfirmedByOwner": "2026-11-29"
     }
   },
   {
@@ -125,9 +165,14 @@
     "startDate": "2026-03-29T11:00:00+04:00",
     "endDate": "2026-03-29T15:00:00+04:00",
     "location": "United Coffee Beans, 6 Yusif Məmmədəliyev, Baku, Azerbaijan",
-    "roles": ["Organizer"],
-    "summary": "Organized a sprint-to-demo morning bringing together engineers from the AWS, Google and Cursor communities in Baku, with AWS credits supplied for participants to deploy their work.",
-    "topics": ["Community", "Hands-on building"],
+    "roles": [
+      "Moderator"
+    ],
+    "summary": "Hosted a sprint-to-demo morning bringing together engineers from the AWS, Google and Cursor communities in Baku, with AWS credits supplied for participants to deploy their work.",
+    "topics": [
+      "Community",
+      "Hands-on building"
+    ],
     "sourceUrl": "https://www.meetup.com/aws-baku/events/313962945/",
     "platform": "Meetup",
     "featured": false,
@@ -136,7 +181,8 @@
       "sourceUrl": "https://www.meetup.com/aws-baku/events/313962945/",
       "checkedAt": "2026-11-29",
       "roleEvidencedInSource": false,
-      "note": "Confirms the contract's HackCafé #1 candidate at 2026-03-29, distinct from the Edge workshop on 2026-03-28."
+      "note": "Confirms the contract's HackCafé #1 candidate at 2026-03-29, distinct from the Edge workshop on 2026-03-28. Role confirmed by the owner on 2026-11-29.",
+      "roleConfirmedByOwner": "2026-11-29"
     }
   },
   {
@@ -145,9 +191,16 @@
     "startDate": "2026-03-28T12:00:00+04:00",
     "endDate": "2026-03-28T16:30:00+04:00",
     "location": "Holberton School Azerbaijan, 89 Ataturk avenue, Baku, Azerbaijan",
-    "roles": ["Organizer"],
+    "roles": [
+      "Organizer",
+      "Speaker"
+    ],
     "summary": "Ran a hands-on workshop on pushing frontends, APIs, large files and video to the AWS edge to cut latency for users.",
-    "topics": ["AWS", "CloudFront", "Edge"],
+    "topics": [
+      "AWS",
+      "CloudFront",
+      "Edge"
+    ],
     "sourceUrl": "https://www.meetup.com/aws-baku/events/313713963/",
     "platform": "Meetup",
     "featured": false,
@@ -156,7 +209,8 @@
       "sourceUrl": "https://www.meetup.com/aws-baku/events/313713963/",
       "checkedAt": "2026-11-29",
       "roleEvidencedInSource": false,
-      "note": "Confirms the contract's AWS Edge workshop candidate at 2026-03-28. Also listed on luhive."
+      "note": "Confirms the contract's AWS Edge workshop candidate at 2026-03-28. Also listed on luhive. Role confirmed by the owner on 2026-11-29.",
+      "roleConfirmedByOwner": "2026-11-29"
     }
   },
   {
@@ -165,9 +219,14 @@
     "startDate": "2026-02-28T14:00:00+04:00",
     "endDate": null,
     "location": "ADA University, Ahmadbey Aghaoglu str. 61, Baku, Azerbaijan",
-    "roles": ["Organizer"],
-    "summary": "A joint CloudClub and user group meetup for students, covering how modern cloud infrastructure actually works beyond surface-level explanations.",
-    "topics": ["DevOps", "CloudOps"],
+    "roles": [
+      "Speaker"
+    ],
+    "summary": "Spoke at a joint CloudClub and user group meetup for students, on how modern cloud infrastructure actually works beyond surface-level explanations.",
+    "topics": [
+      "DevOps",
+      "CloudOps"
+    ],
     "sourceUrl": "https://www.meetup.com/aws-baku/events/313562156/",
     "platform": "Meetup",
     "featured": false,
@@ -176,7 +235,8 @@
       "sourceUrl": "https://www.meetup.com/aws-baku/events/313562156/",
       "checkedAt": "2026-11-29",
       "roleEvidencedInSource": false,
-      "note": "Event, date and venue confirmed on Meetup."
+      "note": "Event, date and venue confirmed on Meetup. Role confirmed by the owner on 2026-11-29.",
+      "roleConfirmedByOwner": "2026-11-29"
     }
   },
   {
@@ -185,9 +245,16 @@
     "startDate": "2025-12-18T14:30:00+04:00",
     "endDate": null,
     "location": "Idtech Academy, Park Azure, Baku, Azerbaijan",
-    "roles": ["Organizer"],
+    "roles": [
+      "Organizer",
+      "Speaker"
+    ],
     "summary": "Ran a hands-on workshop on deploying, scaling and operating containerized applications on Amazon ECS.",
-    "topics": ["Containers", "Amazon ECS", "AWS"],
+    "topics": [
+      "Containers",
+      "Amazon ECS",
+      "AWS"
+    ],
     "sourceUrl": "https://www.meetup.com/aws-baku/events/312378212/",
     "platform": "Meetup",
     "featured": false,
@@ -196,7 +263,8 @@
       "sourceUrl": "https://www.meetup.com/aws-baku/events/312378212/",
       "checkedAt": "2026-11-29",
       "roleEvidencedInSource": false,
-      "note": "Event, date and venue confirmed on Meetup."
+      "note": "Event, date and venue confirmed on Meetup. Role confirmed by the owner on 2026-11-29.",
+      "roleConfirmedByOwner": "2026-11-29"
     }
   },
   {
@@ -205,9 +273,15 @@
     "startDate": "2025-10-09T18:30:00+04:00",
     "endDate": null,
     "location": "ADA University, Ahmadbey Aghaoglu str. 61, Baku, Azerbaijan",
-    "roles": ["Organizer"],
-    "summary": "Organized an evening of talks with five guest speakers from AWS sharing field experience with the Baku community.",
-    "topics": ["AWS", "Community"],
+    "roles": [
+      "Organizer",
+      "Speaker"
+    ],
+    "summary": "Organized an evening of talks with five guest speakers from AWS sharing field experience, and spoke alongside them.",
+    "topics": [
+      "AWS",
+      "Community"
+    ],
     "sourceUrl": "https://www.meetup.com/aws-baku/events/311183068/",
     "platform": "Meetup",
     "featured": false,
@@ -216,7 +290,8 @@
       "sourceUrl": "https://www.meetup.com/aws-baku/events/311183068/",
       "checkedAt": "2026-11-29",
       "roleEvidencedInSource": false,
-      "note": "Event, date and venue confirmed on Meetup."
+      "note": "Event, date and venue confirmed on Meetup. Role confirmed by the owner on 2026-11-29.",
+      "roleConfirmedByOwner": "2026-11-29"
     }
   },
   {
@@ -225,9 +300,15 @@
     "startDate": "2025-09-06T14:45:00+04:00",
     "endDate": null,
     "location": "Idtech Academy, Park Azure, Baku, Azerbaijan",
-    "roles": ["Organizer"],
-    "summary": "Ran a BuilderCards session teaching cloud architecture concepts through a deck-building game, with no prior AWS experience required.",
-    "topics": ["AWS", "Community", "Architecture"],
+    "roles": [
+      "Moderator"
+    ],
+    "summary": "Hosted a BuilderCards session teaching cloud architecture concepts through a deck-building game, with no prior AWS experience required.",
+    "topics": [
+      "AWS",
+      "Community",
+      "Architecture"
+    ],
     "sourceUrl": "https://www.meetup.com/aws-baku/events/310811847/",
     "platform": "Meetup",
     "featured": false,
@@ -236,7 +317,8 @@
       "sourceUrl": "https://www.meetup.com/aws-baku/events/310811847/",
       "checkedAt": "2026-11-29",
       "roleEvidencedInSource": false,
-      "note": "Event, date and venue confirmed on Meetup."
+      "note": "Event, date and venue confirmed on Meetup. Role confirmed by the owner on 2026-11-29.",
+      "roleConfirmedByOwner": "2026-11-29"
     }
   },
   {
@@ -245,9 +327,16 @@
     "startDate": "2025-07-29T18:30:00+04:00",
     "endDate": "2025-07-29T21:00:00+04:00",
     "location": "Innovation and Digital Development Agency, 89 Ataturk avenue, Baku, Azerbaijan",
-    "roles": ["Organizer", "Speaker"],
+    "roles": [
+      "Organizer",
+      "Speaker"
+    ],
     "summary": "Spoke on \"The 7 Rs: Your Cloud Migration Playbook\", covering when to rehost, replatform, refactor or rebuild, with real-world decision criteria.",
-    "topics": ["Cloud Migration", "AWS", "Networking"],
+    "topics": [
+      "Cloud Migration",
+      "AWS",
+      "Networking"
+    ],
     "sourceUrl": "https://www.meetup.com/aws-baku/events/310098102/",
     "platform": "Meetup",
     "featured": true,
@@ -256,7 +345,8 @@
       "sourceUrl": "https://www.meetup.com/aws-baku/events/310098102/",
       "checkedAt": "2026-11-29",
       "roleEvidencedInSource": true,
-      "note": "The listing names him directly: \"Session 1: The 7 Rs: Your Cloud Migration Playbook. Speaker: Tarlan Huseynov, Senior DevOps Engineer at Opsfleet\"."
+      "note": "The listing names him directly: \"Session 1: The 7 Rs: Your Cloud Migration Playbook. Speaker: Tarlan Huseynov, Senior DevOps Engineer at Opsfleet\". Role confirmed by the owner on 2026-11-29.",
+      "roleConfirmedByOwner": "2026-11-29"
     }
   },
   {
@@ -265,9 +355,15 @@
     "startDate": "2025-07-12T16:00:00+04:00",
     "endDate": null,
     "location": "Idtech Academy, Park Azure, Baku, Azerbaijan",
-    "roles": ["Organizer"],
-    "summary": "Ran the first BuilderCards session for the group, teaching AWS service and architecture patterns through gameplay.",
-    "topics": ["AWS", "Community", "Architecture"],
+    "roles": [
+      "Moderator"
+    ],
+    "summary": "Hosted the first BuilderCards session for the group, teaching AWS service and architecture patterns through gameplay.",
+    "topics": [
+      "AWS",
+      "Community",
+      "Architecture"
+    ],
     "sourceUrl": "https://www.meetup.com/aws-baku/events/308629503/",
     "platform": "Meetup",
     "featured": false,
@@ -276,7 +372,8 @@
       "sourceUrl": "https://www.meetup.com/aws-baku/events/308629503/",
       "checkedAt": "2026-11-29",
       "roleEvidencedInSource": false,
-      "note": "Event, date and venue confirmed on Meetup."
+      "note": "Event, date and venue confirmed on Meetup. Role confirmed by the owner on 2026-11-29.",
+      "roleConfirmedByOwner": "2026-11-29"
     }
   },
   {
@@ -285,9 +382,17 @@
     "startDate": "2025-05-27T18:00:00+04:00",
     "endDate": null,
     "location": "Innovation and Digital Development Agency, 89 Ataturk avenue, Baku, Azerbaijan",
-    "roles": ["Organizer"],
-    "summary": "Launched AWS User Group Baku. The listing describes it as the first-ever AWS User Group Baku meetup and the official start of the community.",
-    "topics": ["Community", "AWS", "Terraform", "MCP"],
+    "roles": [
+      "Organizer",
+      "Speaker"
+    ],
+    "summary": "Launched AWS User Group Baku and spoke at the first meetup. The listing describes it as the first-ever AWS User Group Baku meetup and the official launch of the community.",
+    "topics": [
+      "Community",
+      "AWS",
+      "Terraform",
+      "MCP"
+    ],
     "sourceUrl": "https://www.meetup.com/aws-baku/events/307780782/",
     "platform": "Meetup",
     "featured": true,
@@ -296,7 +401,8 @@
       "sourceUrl": "https://www.meetup.com/aws-baku/events/307780782/",
       "checkedAt": "2026-11-29",
       "roleEvidencedInSource": false,
-      "note": "The listing states \"the first-ever AWS User Group Baku Meetup\" and \"the official launch\", which corroborates the founder wording."
+      "note": "The listing states \"the first-ever AWS User Group Baku Meetup\" and \"the official launch\", which corroborates the founder wording. Role confirmed by the owner on 2026-11-29.",
+      "roleConfirmedByOwner": "2026-11-29"
     }
   }
 ]

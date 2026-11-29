@@ -27,6 +27,10 @@ for (const e of events) {
     if (!e.sourceUrl?.startsWith('https://')) fail(`${e.id}: published with no HTTPS source`);
     if (!e.verification?.sourceUrl) fail(`${e.id}: published with no recorded verification source`);
     if (!e.verification?.checkedAt) fail(`${e.id}: published with no verification date`);
+    // A role must either be stated by the source or confirmed by the owner.
+    if (!e.verification?.roleEvidencedInSource && !e.verification?.roleConfirmedByOwner) {
+      fail(`${e.id}: role is neither evidenced in the source nor confirmed by the owner`);
+    }
     if (!e.summary || e.summary.length < 20) fail(`${e.id}: summary too thin to state a contribution`);
   }
   if (Number.isNaN(new Date(e.startDate).getTime())) fail(`${e.id}: unparseable startDate`);

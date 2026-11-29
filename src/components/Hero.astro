@@ -24,7 +24,7 @@ const shown = recognition.filter((r) => r.publicationStatus === 'published');
       <figure class="hero__portrait">
         <img
           src="/images/portrait-646.webp"
-          srcset="/images/portrait-360.webp 360w, /images/portrait-520.webp 520w, /images/portrait-646.webp 646w, /images/portrait-1292.webp 1292w"
+          srcset="/images/portrait-360.webp 360w, /images/portrait-520.webp 520w, /images/portrait-646.webp 646w, /images/portrait-900.webp 900w, /images/portrait-1024.webp 1024w"
           sizes="(min-width: 62rem) 24rem, (min-width: 46rem) 20rem, calc(100vw - 2 * var(--gutter))"
           width={profile.portrait.width}
           height={profile.portrait.height}
@@ -70,10 +70,12 @@ const shown = recognition.filter((r) => r.publicationStatus === 'published');
     display: grid;
     gap: clamp(2rem, 1rem + 4vw, 3.5rem);
     grid-template-columns: 1fr;
-    align-items: end;
+    /* Top-aligned: the copy column is tall, and bottom-aligning the
+       portrait left a dead gap beside the name. */
+    align-items: start;
   }
   @media (min-width: 62rem) {
-    .hero__top { grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.9fr); }
+    .hero__top { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
   }
 
   .hero__name {
@@ -89,7 +91,8 @@ const shown = recognition.filter((r) => r.publicationStatus === 'published');
     max-width: 50ch;
     font-size: clamp(1.05rem, 1rem + 0.4vw, 1.2rem);
   }
-  .hero__intro p + p { margin-top: var(--s-4); color: var(--muted); }
+  .hero__intro p + p { margin-top: var(--s-4); }
+  .hero__intro p:not(:first-child) { color: var(--muted); }
 
   .hero__actions { margin-top: var(--s-8); display: flex; flex-wrap: wrap; gap: var(--s-3); }
   .action {
@@ -112,7 +115,9 @@ const shown = recognition.filter((r) => r.publicationStatus === 'published');
     max-width: 20rem;
     overflow: hidden;
   }
-  @media (min-width: 62rem) { .hero__portrait { justify-self: end; max-width: none; } }
+  @media (min-width: 62rem) {
+    .hero__portrait { justify-self: end; max-width: none; margin-top: var(--s-3); }
+  }
   .hero__portrait img { width: 100%; height: auto; }
 
   /* Four records read across one row, never opened individually. */

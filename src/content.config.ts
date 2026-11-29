@@ -47,6 +47,8 @@ const events = defineCollection({
       checkedAt: z.string().nullable().default(null),
       /** True only where the source itself names Tarlan's role in its own text. */
       roleEvidencedInSource: z.boolean().default(false),
+      /** Date the owner confirmed the role, where the source does not state it. */
+      roleConfirmedByOwner: z.string().nullable().default(null),
       note: z.string().nullable().default(null),
     }),
   }),
