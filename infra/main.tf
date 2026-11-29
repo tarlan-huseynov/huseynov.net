@@ -98,7 +98,7 @@ data "aws_iam_policy_document" "deploy_trust" {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
       values = [
-        "repo:${var.github_repository}:environment:${var.deploy_environment}",
+        "${var.github_subject_prefix}:environment:${var.deploy_environment}",
       ]
     }
   }

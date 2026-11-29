@@ -34,6 +34,25 @@ variable "deploy_branch" {
   default     = "main"
 }
 
+variable "github_subject_prefix" {
+  description = <<-DESC
+    The subject prefix GitHub actually issues for this repository.
+
+    This repository has IMMUTABLE SUBJECT CLAIMS enabled, so the prefix
+    embeds the numeric owner and repository IDs rather than the plain
+    owner/repo path. Confirmed with:
+
+      gh api repos/OWNER/REPO/actions/oidc/customization/sub
+
+    which returns use_immutable_subject: true and this sub_claim_prefix.
+    The numeric IDs survive a rename of either the account or the
+    repository, which is the point of the feature. Do not replace this with
+    the conventional "repo:owner/repo" form: the token would not match.
+  DESC
+  type        = string
+  default     = "repo:tarlan-huseynov@57084438/huseynov.net@1476060337"
+}
+
 variable "deploy_environment" {
   description = <<-DESC
     The GitHub environment the deploy job runs in. This determines the OIDC
