@@ -33,6 +33,9 @@ jobs:
       - name: Cache any new badge artwork
         run: node scripts/cache-badge-images.mjs
 
+      - name: Sync dev.to articles
+        run: npm run sync:devto
+
       # Invalid or partial data must not reach main.
       - name: Validate the refreshed content
         run: npm run validate
@@ -54,14 +57,15 @@ jobs:
         with:
           branch: automation/credential-refresh
           delete-branch: true
-          commit-message: 'Refresh Credly credentials'
-          title: 'Refresh Credly credentials'
+          commit-message: 'Refresh Credly credentials and dev.to articles'
+          title: 'Refresh Credly credentials and dev.to articles'
           body: |
-            Automated daily sync from Credly.
+            Automated daily sync from Credly and dev.to.
 
             Review the diff before merging. Once merged, the normal main
             deployment publishes it.
           add-paths: |
             src/content/data/credentials.json
+            src/content/data/writing.json
             src/content/data/sync-health.json
             public/images/badges

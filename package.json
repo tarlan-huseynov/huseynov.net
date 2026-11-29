@@ -12,6 +12,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "sync:credly": "node scripts/sync-credly.mjs",
+    "sync:devto": "node scripts/sync-devto.mjs",
     "enrich:events": "node scripts/enrich-events.mjs",
     "validate": "node scripts/validate-content.mjs"
   },

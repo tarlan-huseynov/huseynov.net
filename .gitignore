@@ -1,4 +1,6 @@
-# Claude Code / agent tooling (local environment, never project source)
+# Claude Code / agent tooling, and all project markdown except README.md.
+# Working notes, the project contract, PRODUCT.md and DESIGN.md live here
+# and are deliberately not published.
 .claude/
 .claude/**
 .claude.json
@@ -69,3 +71,11 @@ archived-static/site/gulzar/
 .impeccable/critique/snapshots/
 .impeccable/config.local.json
 .impeccable/build/
+
+# Chrome writes a literal "C:\Users\..." directory here when a tool passes a
+# Windows-style --user-data-dir from WSL. These are throwaway browser
+# profiles from Lighthouse runs, never project files.
+C:\\*
+**/C:\\*
+lighthouse.*
+.lighthouseci/

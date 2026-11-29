@@ -107,4 +107,19 @@ const recognition = defineCollection({
   }),
 });
 
-export const collections = { events, credentials, career, recognition };
+const writing = defineCollection({
+  loader: file('src/content/data/writing.json'),
+  schema: z.object({
+    id: z.string().min(1),
+    title: z.string().min(4),
+    url: httpsUrl,
+    publishedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    /** Set when the article ran under a publication rather than self-published. */
+    publication: z.string().nullable().default(null),
+    tags: z.array(z.string()).default([]),
+    reactions: z.number().int().nonnegative().default(0),
+    publicationStatus: PublicationStatus,
+  }),
+});
+
+export const collections = { events, credentials, career, recognition, writing };

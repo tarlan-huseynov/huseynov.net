@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://huseynov.net/sitemap.xml
+Sitemap: https://huseynov.net/sitemap-index.xml
