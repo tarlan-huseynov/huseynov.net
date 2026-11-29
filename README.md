@@ -90,6 +90,10 @@ Badge artwork is cached into `public/images/badges/` so the site renders with
 Credly unreachable and makes no cross-origin image requests. The artwork is
 resized but never recoloured or cropped.
 
+> **Action needed:** [`docs/event-roles-review.md`](docs/event-roles-review.md)
+> lists every published event and the role attributed to Tarlan. Only one is
+> evidenced in its own source; the rest are assumed and need confirming.
+
 ## Architecture and operations
 
 - [`docs/architecture.md`](docs/architecture.md) — how it is built and delivered
