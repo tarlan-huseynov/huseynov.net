@@ -88,9 +88,22 @@ check('no draft content leaked into the build', async () => {
   }
 });
 
-check('sitemap and robots exist', async () => {
-  if ((await get('/robots.txt')).status !== 200) throw new Error('robots.txt missing');
-  if ((await get('/sitemap-index.xml')).status !== 200) throw new Error('sitemap missing');
+check('sitemap and robots exist, and robots points at a real sitemap', async () => {
+  const robots = await get('/robots.txt');
+  if (robots.status !== 200) throw new Error('robots.txt missing');
+  const m = robots.body.match(/^Sitemap:\s*(\S+)/m);
+  if (!m) throw new Error('robots.txt declares no sitemap');
+  const path = new URL(m[1]).pathname;
+  const sm = await get(path);
+  if (sm.status !== 200) throw new Error(`robots.txt points at ${path}, which returns ${sm.status}`);
+});
+
+// The previous site's deep links must keep landing somewhere meaningful.
+check('legacy anchors from the previous site are preserved', async () => {
+  const { body } = await get('/');
+  for (const id of ['about', 'experiences', 'skills', 'achievements']) {
+    if (!body.includes(`id="${id}"`)) throw new Error(`legacy anchor #${id} is missing`);
+  }
 });
 
 const run = async () => {

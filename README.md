@@ -25,6 +25,7 @@ No AWS access is needed to develop, build, or run the content scripts.
 | `npm run check` | Astro type and content check |
 | `npm run validate` | Editorial rules: sources, roles, credential status |
 | `npm run sync:credly` | Refresh credentials from Credly |
+| `npm run sync:devto` | Refresh the writing list from dev.to |
 
 ## Editing content
 
@@ -90,16 +91,36 @@ Badge artwork is cached into `public/images/badges/` so the site renders with
 Credly unreachable and makes no cross-origin image requests. The artwork is
 resized but never recoloured or cropped.
 
-> **Action needed:** [`docs/event-roles-review.md`](docs/event-roles-review.md)
-> lists every published event and the role attributed to Tarlan. Only one is
-> evidenced in its own source; the rest are assumed and need confirming.
+## Writing
+
+`npm run sync:devto` refreshes `src/content/data/writing.json` from the
+documented dev.to API, and the daily workflow keeps it current. Articles
+appear in the Community & Speaking section alongside events.
 
 ## Architecture and operations
 
-- [`docs/architecture.md`](docs/architecture.md) — how it is built and delivered
-- [`docs/operations.md`](docs/operations.md) — deployment, rollback, routine upkeep
-- [`PRODUCT.md`](PRODUCT.md) — product truth: users, constraints, what must never be fabricated
-- [`DESIGN.md`](DESIGN.md) — the visual system and its tokens
+Working documents (the project brief, PRODUCT.md, DESIGN.md, architecture and
+operations notes, the event role review) live in the gitignored `.claude/`
+directory and are deliberately not published. The essentials:
+
+**Delivery.** Push to `main` -> CI validates, typechecks, builds, runs axe and
+smoke tests -> the deploy workflow assumes an AWS role via OIDC, uploads the
+built artifact assets-first then HTML from an explicit manifest, invalidates
+CloudFront, and verifies the exact commit on the live domain.
+
+**Rollback.** Actions -> Deploy -> Run workflow, with the commit SHA to
+restore. It refuses any commit that is not an ancestor of `origin/main`,
+rebuilds that tree, republishes it and verifies it. The previous site is
+archived byte-verified in `archived-static/`.
+
+**Trust boundary.** The deploy role can only be assumed from this repository's
+`production` environment, which admits only `main`. It can write this site's
+object keys and invalidate one distribution, and nothing else. No long-lived
+AWS keys exist anywhere in this project.
+
+**Scheduled refresh.** A daily workflow syncs Credly and dev.to, validates,
+confirms the site builds, and opens a PR. GitHub suspends schedules on
+repositories idle for 60 days; re-enable from the Actions tab if it stops.
 
 ## Design workflow
 

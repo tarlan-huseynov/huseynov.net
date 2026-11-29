@@ -7,7 +7,7 @@ import profile from '../content/data/profile.json';
       <div class="section-head"><h2 id="about-heading">What I work on</h2></div>
       {profile.about.map((p) => <p class="about__para">{p}</p>)}
     </div>
-    <ul class="focus" role="list">
+    <ul class="focus" id="skills" role="list">
       {profile.focusAreas.map((f) => (
         <li class="focus__item">
           <h3 class="focus__title">{f.title}</h3>

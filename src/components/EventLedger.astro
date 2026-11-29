@@ -2,6 +2,10 @@
 import { getCollection } from 'astro:content';
 
 const all = await getCollection('events');
+const articles = (await getCollection('writing'))
+  .filter((a) => a.data.publicationStatus === 'published')
+  .map((a) => a.data)
+  .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 // Drafts never reach production. Past vs upcoming is derived from the date,
 // never hand-maintained.
 const published = all
@@ -26,11 +30,12 @@ const roles = [...new Set(past.flatMap((e) => e.roles))].sort();
   <div class="shell">
     <div class="section-head">
       <h2 id="community-heading">Community &amp; Speaking</h2>
-      <span class="mono tabular">{past.length}&nbsp;past</span>
+      <span class="mono tabular">{past.length}&nbsp;events · {articles.length}&nbsp;articles</span>
     </div>
     <p class="section-intro">
-      Workshops, talks, and community events I’ve helped bring to life. Every entry
-      links to its source so you can check it.
+      Workshops, talks, and community events I’ve helped bring to life, plus the
+      technical writing I publish on dev.to. Every entry links to its source so you
+      can check it.
     </p>
 
     {upcoming.length > 0 && (
@@ -44,13 +49,11 @@ const roles = [...new Set(past.flatMap((e) => e.roles))].sort();
                 <span class="state state--upcoming">Upcoming</span>
               </div>
               <div class="entry__body">
-                <h4 class="entry__title">{e.title}</h4>
+                <h4 class="entry__title"><a class="link" href={e.sourceUrl} rel="noopener">{e.title}</a></h4>
                 <p class="entry__roles mono">{e.roles.join(' · ')}</p>
                 <p class="entry__summary">{e.summary}</p>
                 <p class="entry__where">{e.online ? 'Online' : e.location}</p>
-                <a class="link link--target entry__source" href={e.sourceUrl} rel="noopener">
-                  {e.platform}<span class="visually-hidden"> listing for {e.title}</span>
-                </a>
+                <p class="entry__source mono">{e.platform}</p>
               </div>
             </li>
           ))}
@@ -95,13 +98,11 @@ const roles = [...new Set(past.flatMap((e) => e.roles))].sort();
               <time class="entry__date mono tabular" datetime={e.startDate}>{fmt(e.startDate)}</time>
             </div>
             <div class="entry__body">
-              <h4 class="entry__title">{e.title}</h4>
+              <h4 class="entry__title"><a class="link" href={e.sourceUrl} rel="noopener">{e.title}</a></h4>
               <p class="entry__roles mono">{e.roles.join(' · ')}</p>
               <p class="entry__summary">{e.summary}</p>
               <p class="entry__where">{e.online ? 'Online' : e.location}</p>
-              <a class="link link--target entry__source" href={e.sourceUrl} rel="noopener">
-                {e.platform}<span class="visually-hidden"> listing for {e.title}</span>
-              </a>
+              <p class="entry__source mono">{e.platform}</p>
             </div>
           </li>
         ))}
@@ -110,6 +111,32 @@ const roles = [...new Set(past.flatMap((e) => e.roles))].sort();
         No events match those filters. <button type="button" class="link" data-filter-reset>Show all</button>
       </p>
     </div>
+
+    {articles.length > 0 && (
+      <div class="ledger-group" id="writing">
+        <h3 class="ledger-group__title mono">Writing</h3>
+        <ol class="ledger" role="list">
+          {articles.map((a) => (
+            <li class="entry">
+              <div class="entry__meta">
+                <time class="entry__date mono tabular" datetime={a.publishedAt}>{fmt(a.publishedAt)}</time>
+              </div>
+              <div class="entry__body">
+                <h4 class="entry__title">
+                  <a class="link" href={a.url} rel="noopener">{a.title}</a>
+                </h4>
+                <!-- "Author" on every row carries no information: the whole
+                     group is his writing. Only the venue varies. -->
+                <p class="entry__source mono">{a.publication ?? 'dev.to'}</p>
+                {a.tags.length > 0 && (
+                  <p class="entry__where">{a.tags.join(' · ')}</p>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    )}
   </div>
 </section>
 
@@ -150,7 +177,10 @@ const roles = [...new Set(past.flatMap((e) => e.roles))].sort();
   .entry__roles { margin-top: var(--s-2); color: var(--amber); }
   .entry__summary { margin-top: var(--s-3); color: var(--muted); max-width: var(--measure); }
   .entry__where { margin-top: var(--s-2); color: var(--faint); font-size: var(--t-small); }
-  .entry__source { display: inline-block; margin-top: var(--s-3); font-size: var(--t-small); color: var(--muted); }
+  .entry__source { margin-top: var(--s-3); color: var(--faint); }
+
+  /* The title now carries the link, so it needs a real target height. */
+  .entry__title a { display: inline-block; min-height: 24px; }
 
   /* Pacing: a dense run of entries earns a louder one. Featured events are
      the downbeats of this section, not a different kind of card. */

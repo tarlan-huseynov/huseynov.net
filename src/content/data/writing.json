@@ -1,0 +1,137 @@
+[
+  {
+    "id": "3394288",
+    "title": "Terraform Your AWS AgentCore",
+    "url": "https://dev.to/aws-builders/terraform-your-aws-agentcore-11kl",
+    "publishedAt": "2026-03-24",
+    "publication": "AWS Community Builders ",
+    "tags": [
+      "aiops",
+      "agents",
+      "agentcore",
+      "terraform"
+    ],
+    "reactions": 6,
+    "publicationStatus": "published"
+  },
+  {
+    "id": "2320667",
+    "title": "AWS Multi-Account IaC Sandwich: Terragrunt, Terraform, CloudFormation",
+    "url": "https://dev.to/tarlan-huseynov/aws-multi-account-iac-sandwich-2blk",
+    "publishedAt": "2025-03-12",
+    "publication": null,
+    "tags": [
+      "terraform",
+      "terragrunt",
+      "aws",
+      "security"
+    ],
+    "reactions": 4,
+    "publicationStatus": "published"
+  },
+  {
+    "id": "1939864",
+    "title": "Terraform, Ansible, and AWS SSM Pipeline: A Powerful Trio for seamless AWS Infrastructure Automation",
+    "url": "https://dev.to/tarlan-huseynov/terraform-ansible-and-aws-systems-manager-pipeline-a-powerful-trio-for-seamless-aws-infrastructure-automation-5gb0",
+    "publishedAt": "2024-07-29",
+    "publication": null,
+    "tags": [
+      "terraform",
+      "ansible",
+      "aws",
+      "devops"
+    ],
+    "reactions": 14,
+    "publicationStatus": "published"
+  },
+  {
+    "id": "1911791",
+    "title": "One tool to rule them all - Terraform: EKS Golang Client & E2E AWS Lambda CI/CD via IaC",
+    "url": "https://dev.to/tarlan-huseynov/from-code-to-cloud-with-terraform-eks-golang-client-e2e-aws-lambda-cicd-with-iac-2id8",
+    "publishedAt": "2024-07-04",
+    "publication": null,
+    "tags": [
+      "aws",
+      "terraform",
+      "go",
+      "devops"
+    ],
+    "reactions": 4,
+    "publicationStatus": "published"
+  },
+  {
+    "id": "1882040",
+    "title": "EKS Secret Management — with Golang, AWS ParameterStore and Terraform",
+    "url": "https://dev.to/tarlan-huseynov/eks-secret-management-with-golang-aws-parameterstore-and-terraform-4h24",
+    "publishedAt": "2024-06-09",
+    "publication": null,
+    "tags": [
+      "aws",
+      "terraform",
+      "go",
+      "security"
+    ],
+    "reactions": 31,
+    "publicationStatus": "published"
+  },
+  {
+    "id": "1882004",
+    "title": "EKS ZeroScaler",
+    "url": "https://dev.to/tarlan-huseynov/eks-zeroscaler-58nf",
+    "publishedAt": "2024-06-09",
+    "publication": null,
+    "tags": [
+      "aws",
+      "tutorial",
+      "serverless",
+      "kubernetes"
+    ],
+    "reactions": 0,
+    "publicationStatus": "published"
+  },
+  {
+    "id": "1881942",
+    "title": "GitOps for CloudFront and S3",
+    "url": "https://dev.to/tarlan-huseynov/gitops-for-cloudfront-and-s3-5c7o",
+    "publishedAt": "2024-06-09",
+    "publication": null,
+    "tags": [
+      "aws",
+      "devops",
+      "terraform",
+      "react"
+    ],
+    "reactions": 12,
+    "publicationStatus": "published"
+  },
+  {
+    "id": "1550719",
+    "title": "Endpoint Health Monitoring with AWS Services and Terraform",
+    "url": "https://dev.to/tarlan-huseynov/endpoint-health-monitoring-with-aws-services-and-terraform-56e5",
+    "publishedAt": "2023-07-27",
+    "publication": null,
+    "tags": [
+      "devops",
+      "terraform",
+      "aws",
+      "monitoring"
+    ],
+    "reactions": 3,
+    "publicationStatus": "published"
+  },
+  {
+    "id": "1538754",
+    "title": "AWS Journey: Standalone Server to Scalable Golang App with CI/CD",
+    "url": "https://dev.to/tarlan-huseynov/aws-journey-standalone-server-to-scalable-golang-app-with-cicd-3ohj",
+    "publishedAt": "2023-07-16",
+    "publication": null,
+    "tags": [
+      "aws",
+      "go",
+      "devops",
+      "tutorial"
+    ],
+    "reactions": 3,
+    "publicationStatus": "published"
+  }
+]

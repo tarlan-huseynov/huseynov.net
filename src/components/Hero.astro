@@ -10,9 +10,11 @@ const shown = recognition.filter((r) => r.publicationStatus === 'published');
       <div class="hero__type">
         <h1 class="hero__name">{profile.name}</h1>
         <p class="hero__role mono">
-          {profile.role} at {profile.organization} · {profile.location}
+          {profile.disciplines.join(' · ')} · {profile.location}
         </p>
-        <p class="hero__intro">{profile.intro}</p>
+        <div class="hero__intro">
+          {profile.intro.map((para) => <p>{para}</p>)}
+        </div>
         <div class="hero__actions">
           <a class="action action--primary" href="#community">See the community work</a>
           <a class="action" href="#about">What I work on</a>
@@ -84,9 +86,10 @@ const shown = recognition.filter((r) => r.publicationStatus === 'published');
   .hero__role { margin-top: var(--s-4); color: var(--muted); }
   .hero__intro {
     margin-top: var(--s-6);
-    max-width: 44ch;
+    max-width: 50ch;
     font-size: clamp(1.05rem, 1rem + 0.4vw, 1.2rem);
   }
+  .hero__intro p + p { margin-top: var(--s-4); color: var(--muted); }
 
   .hero__actions { margin-top: var(--s-8); display: flex; flex-wrap: wrap; gap: var(--s-3); }
   .action {

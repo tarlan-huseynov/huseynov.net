@@ -13,10 +13,13 @@
   },
   "eyebrow": "Cloud engineering · Generative AI · Community",
   "heading": "Building reliable cloud platforms. Sharing what I learn.",
-  "intro": "I’m a Senior DevOps Engineer at Opsfleet, based in Baku. I work across AWS, Kubernetes, infrastructure automation and agentic AI, and I run AWS User Group Baku.",
+  "intro": [
+    "I work across cloud architecture, SRE and DevOps: designing AWS platforms, keeping them reliable, and automating the path that gets software to production.",
+    "I started AWS User Group Baku so there’d be somewhere local to learn this together. We run workshops and talks, and I write some of it down on dev.to."
+  ],
   "about": [
-    "I build and operate cloud platforms, automate how software reaches production, and work on the infrastructure behind reliable systems. My work spans AWS, Kubernetes, Terraform, CI/CD and applied generative AI.",
-    "Alongside engineering, I organize workshops, give talks, and bring people together through AWS User Group Baku. I care about making technical knowledge practical: something people can understand, try, and use in their own work."
+    "I build and operate cloud platforms, and most of my work is the unglamorous half: making infrastructure reproducible, deployments boring, and systems that page people less at three in the morning. That spans AWS, Kubernetes, Terraform, CI/CD and GitOps, and more recently agentic AI, which turns out to need exactly the same operational discipline as everything else.",
+    "The other half is community. I founded AWS User Group Baku in 2025 and we have run workshops, game days and talks across the city ever since, from immersion days at Holberton School to a build-and-ship morning in a coffee shop. I care about making technical knowledge practical: something people can understand, try, and use in their own work the same week."
   ],
   "focusAreas": [
     {
@@ -49,8 +52,8 @@
     },
     {
       "label": "dev.to",
-      "url": "https://dev.to/wardove",
-      "handle": "wardove"
+      "url": "https://dev.to/tarlan-huseynov",
+      "handle": "tarlan-huseynov"
     },
     {
       "label": "X",
@@ -79,5 +82,10 @@
       "url": "https://www.instagram.com/awsbaku",
       "handle": "awsbaku"
     }
+  ],
+  "disciplines": [
+    "Cloud Architect",
+    "SRE",
+    "DevOps"
   ]
 }
