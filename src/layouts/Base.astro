@@ -40,6 +40,10 @@ const personLd = {
     {noindex && <meta name="robots" content="noindex" />}
 
     <link rel="icon" href="/images/favicon.png" type="image/png" />
+    <link rel="preload" as="image" type="image/webp"
+          href="/images/portrait-646.webp"
+          imagesrcset="/images/portrait-360.webp 360w, /images/portrait-520.webp 520w, /images/portrait-646.webp 646w, /images/portrait-1292.webp 1292w"
+          imagesizes="(min-width: 62rem) 24rem, (min-width: 46rem) 20rem, calc(100vw - 2 * var(--gutter))" />
     <meta name="theme-color" content="#0d1014" />
 
     <meta property="og:type" content="website" />
@@ -52,7 +56,7 @@ const personLd = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
 
-    <set:html value={`<script type="application/ld+json">${JSON.stringify(personLd)}</script>`} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(personLd)} />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

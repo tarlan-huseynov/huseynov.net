@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Fork pull requests must be able to run this without any AWS access or
+# repository secret. Nothing here needs either.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Validate and build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Validate content collections
+        run: npm run validate
+
+      - name: Type and content check
+        run: npm run check
+
+      # Builds from cached content, so a provider outage never blocks a
+      # deployment of unrelated code changes.
+      - name: Build
+        run: npm run build
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site-${{ github.sha }}
+          path: dist
+          retention-days: 14
+          if-no-files-found: error
+
+  accessibility:
+    name: Accessibility and smoke checks
+    runs-on: ubuntu-24.04
+    needs: build
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site-${{ github.sha }}
+          path: dist
+
+      - name: Serve the built artifact
+        run: npx --yes http-server dist -p 4321 --silent &
+
+      - name: Wait for the server
+        run: npx --yes wait-on http://127.0.0.1:4321 --timeout 60000
+
+      # A real automated tool, not a manual review.
+      - name: axe accessibility audit
+        run: npx --yes @axe-core/cli@4.10.2 http://127.0.0.1:4321/ --exit
+
+      - name: Smoke check the built output
+        run: node scripts/smoke-test.mjs http://127.0.0.1:4321

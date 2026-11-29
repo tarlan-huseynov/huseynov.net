@@ -59,7 +59,11 @@ const roles = [...new Set(past.flatMap((e) => e.roles))].sort();
     )}
 
     <div class="ledger-group">
-      {upcoming.length > 0 && <h3 class="ledger-group__title mono">Past</h3>}
+      <!-- Always rendered so the heading order never skips a level; hidden
+           visually when there is nothing to contrast it with. -->
+      <h3 class:list={['ledger-group__title', 'mono', upcoming.length === 0 && 'visually-hidden']}>
+        Past
+      </h3>
 
       <!--
         Filters enhance a list that is already complete and readable in the

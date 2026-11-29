@@ -1,0 +1,67 @@
+name: Refresh content
+
+on:
+  schedule:
+    # Daily. GitHub suspends scheduled workflows on repositories with no
+    # activity for 60 days; see docs/operations.md for re-enabling it.
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    name: Sync credentials and open a PR
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Sync Credly credentials
+        run: npm run sync:credly
+
+      - name: Cache any new badge artwork
+        run: node scripts/cache-badge-images.mjs
+
+      # Invalid or partial data must not reach main.
+      - name: Validate the refreshed content
+        run: npm run validate
+
+      - name: Confirm the site still builds
+        run: npm run build
+
+      - name: Report sync health
+        run: |
+          echo '### Credly sync health' >> "$GITHUB_STEP_SUMMARY"
+          echo '```json' >> "$GITHUB_STEP_SUMMARY"
+          cat src/content/data/sync-health.json >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      # A PR rather than a push to main: the normal deploy path then runs
+      # with full CI, and branch protection is respected rather than bypassed.
+      - name: Open a pull request for any change
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        with:
+          branch: automation/credential-refresh
+          delete-branch: true
+          commit-message: 'Refresh Credly credentials'
+          title: 'Refresh Credly credentials'
+          body: |
+            Automated daily sync from Credly.
+
+            Review the diff before merging. Once merged, the normal main
+            deployment publishes it.
+          add-paths: |
+            src/content/data/credentials.json
+            src/content/data/sync-health.json
+            public/images/badges

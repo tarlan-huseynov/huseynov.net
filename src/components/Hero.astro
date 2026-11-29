@@ -21,8 +21,9 @@ const shown = recognition.filter((r) => r.publicationStatus === 'published');
 
       <figure class="hero__portrait">
         <img
-          src={profile.portrait.src}
-          srcset={`${profile.portrait.src} 1x, ${profile.portrait.src2x} 2x`}
+          src="/images/portrait-646.webp"
+          srcset="/images/portrait-360.webp 360w, /images/portrait-520.webp 520w, /images/portrait-646.webp 646w, /images/portrait-1292.webp 1292w"
+          sizes="(min-width: 62rem) 24rem, (min-width: 46rem) 20rem, calc(100vw - 2 * var(--gutter))"
           width={profile.portrait.width}
           height={profile.portrait.height}
           alt={profile.portrait.alt}
