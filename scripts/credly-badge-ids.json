@@ -1,5 +1,5 @@
 {
-  "note": "Credly earner identity for huseynov.net. The profile listing is the discovery source; see scripts/sync-credly.mjs for why it is isolated behind an adapter. The fallbackBadgeIds are the assertions recovered from the previous site on 2026-11-29 and are resolved through Credly's documented Open Badges v2 endpoint if the listing is unavailable.",
+  "note": "Credly earner identity for huseynov.net. The profile listing is the discovery source; see scripts/sync-credly.mjs for why it is isolated behind an adapter. fallbackBadgeIds are resolved through Credly's documented Open Badges v2 endpoint when that listing is unavailable. It contains CERTIFICATIONS ONLY: the Open Badges response carries no type_category, so unlike the profile route this list cannot filter training badges itself and must not contain any.",
   "earner": {
     "vanitySlug": "tarlan-huseynov",
     "userId": "5d6d1891-5289-4002-a718-83de683f995e",
@@ -11,16 +11,11 @@
   "fallbackBadgeIds": [
     "00b0f924-22dd-4201-992e-4651f80eea08",
     "1312c976-0bf6-467c-9717-219841ed94a0",
-    "330ee621-7b73-41ad-bc2c-ff56b64f77ff",
     "34095853-99a7-4d7a-b00a-5cef462e189e",
     "3fd765c5-2f1d-4da0-93dd-30fc6c34df22",
     "495f4bfb-f399-42cf-9a2c-c6969a9f114b",
     "496429fc-6094-44d8-ae2c-d228bcfdb41c",
     "5daddfb0-6413-4b1f-af9a-9d13fd41b3e7",
-    "9b7d8646-8dc5-427a-862a-8512558100cd",
-    "ae6ff116-2051-44ca-9580-22d7eebbf5bb",
-    "b88cdac4-0756-4400-a91c-1e258bbccd15",
-    "fb32c4ff-68c5-437b-9801-294430053b93",
-    "fbd1e73d-e2dc-4488-a391-f2ecb02ff834"
+    "9b7d8646-8dc5-427a-862a-8512558100cd"
   ]
 }
