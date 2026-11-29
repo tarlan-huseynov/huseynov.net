@@ -33,6 +33,12 @@ const browser = await puppeteer.launch({
 
 try {
   const page = await browser.newPage();
+  // The profile above is persistent (so runs do not litter the disk with new
+  // ones), which means its HTTP cache survives between runs and will happily
+  // serve the PREVIOUS build. That turns this suite into a false green: it
+  // validated a stale page and passed against markup that was deliberately
+  // broken. Never test through the cache.
+  await page.setCacheEnabled(false);
   await page.setViewport({ width: 1440, height: 900 });
   await page.goto(BASE, { waitUntil: 'networkidle0', timeout: 60000 });
 
@@ -86,6 +92,37 @@ try {
   const titles = await page.evaluate(() =>
     [...document.querySelectorAll('.entry__title a')].map((a) => a.href).filter(Boolean).length);
   check('event and article titles are links', titles >= 20, `${titles} linked titles`);
+
+  // Event artwork: every thumbnail must actually decode, and must carry
+  // width/height so fifteen lazy images cannot shift the layout.
+  const art = await page.evaluate(async () => {
+    const imgs = [...document.querySelectorAll('.entry__thumb img')];
+    imgs.forEach((i) => { i.loading = 'eager'; });
+    await Promise.all(imgs.map((i) => i.complete ? null : i.decode().catch(() => {})));
+    return {
+      count: imgs.length,
+      broken: imgs.filter((i) => !i.naturalWidth).length,
+      unsized: imgs.filter((i) => !i.getAttribute('width') || !i.getAttribute('height')).length,
+      lazy: imgs.filter((i) => i.dataset.wasLazy === '1').length,
+      overflowing: imgs.filter((i) => {
+        const cell = i.closest('.entry__meta');
+        return cell && i.getBoundingClientRect().width > cell.getBoundingClientRect().width + 1;
+      }).length,
+    };
+  });
+  check('every event carries cached artwork', art.count >= 15, `${art.count} thumbnails`);
+  check('no event thumbnail is broken', art.broken === 0, `${art.broken} failed to decode`);
+  check('thumbnails declare width and height', art.unsized === 0, `${art.unsized} missing dimensions`);
+  check('thumbnails stay inside their column', art.overflowing === 0, `${art.overflowing} overflowing`);
+
+  // Filtering must hide the artwork with its row, not leave orphans behind.
+  await page.evaluate(() => document.querySelector('[data-filter-role="Moderator"]')?.click());
+  await new Promise((r) => setTimeout(r, 150));
+  const orphan = await page.evaluate(() =>
+    [...document.querySelectorAll('.entry__thumb')]
+      .filter((f) => f.getBoundingClientRect().height > 0 && f.closest('.entry').hidden).length);
+  check('hidden rows hide their artwork too', orphan === 0, `${orphan} orphaned thumbnails`);
+  await page.evaluate(() => document.querySelector('[data-filter-role="all"]')?.click());
 } finally {
   await browser.close();
 }

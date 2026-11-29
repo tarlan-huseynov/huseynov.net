@@ -45,6 +45,18 @@ const roles = [...new Set(past.flatMap((e) => e.roles))].sort();
           {upcoming.map((e) => (
             <li class="entry entry--upcoming">
               <div class="entry__meta">
+                {e.image && (
+                  <figure class="entry__thumb">
+                    <img
+                      src={e.image}
+                      alt={e.imageAlt ?? `Event artwork for ${e.title}`}
+                      width={e.imageWidth ?? undefined}
+                      height={e.imageHeight ?? undefined}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </figure>
+                )}
                 <time class="entry__date mono tabular" datetime={e.startDate}>{fmt(e.startDate)}</time>
                 <span class="state state--upcoming">Upcoming</span>
               </div>
@@ -95,6 +107,18 @@ const roles = [...new Set(past.flatMap((e) => e.roles))].sort();
           <li class:list={['entry', e.featured && 'entry--featured']}
               data-roles={e.roles.join('|')} data-year={e.startDate.slice(0, 4)}>
             <div class="entry__meta">
+              {e.image && (
+                <figure class="entry__thumb">
+                  <img
+                    src={e.image}
+                    alt={e.imageAlt ?? `Event artwork for ${e.title}`}
+                    width={e.imageWidth ?? undefined}
+                    height={e.imageHeight ?? undefined}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+              )}
               <time class="entry__date mono tabular" datetime={e.startDate}>{fmt(e.startDate)}</time>
             </div>
             <div class="entry__body">
@@ -165,11 +189,37 @@ const roles = [...new Set(past.flatMap((e) => e.roles))].sort();
   }
   .entry:first-child { border-top: 1px solid var(--slate-line); }
   @media (min-width: 48rem) {
-    .entry { grid-template-columns: 11rem minmax(0, 1fr); }
+    .entry { grid-template-columns: 12rem minmax(0, 1fr); }
   }
 
-  .entry__meta { display: flex; align-items: baseline; gap: var(--s-3); flex-wrap: wrap; }
+  /* flex-start, not baseline: with artwork in the row the date would
+     otherwise sink to the bottom edge of the poster. */
+  .entry__meta { display: flex; align-items: flex-start; gap: var(--s-3); flex-wrap: wrap; }
   .entry__date { color: var(--faint); padding-top: 0.35rem; }
+
+  /* Event artwork. The posters are the organiser's own, in wildly different
+     proportions, so the frame never crops them: it fixes the width and lets
+     the height follow. Width and height come from the cached file, so the
+     box is reserved before the bytes arrive and nothing shifts. */
+  .entry__thumb { margin: 0; flex-basis: 100%; max-width: 12rem; }
+  .entry__thumb img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--slate-line-dim);
+    border-radius: 3px;
+    background: var(--slate-sunken, #11161d);
+  }
+
+  @media (min-width: 48rem) {
+    /* On desktop the meta column stacks: artwork, then the date under it. */
+    .entry__meta { flex-direction: column; align-items: flex-start; gap: var(--s-3); }
+    /* flex-basis is the MAIN axis, which is now vertical: leaving it at 100%
+       sets the figure's height, not its width, and the date escapes the
+       column. Width is what we actually want pinned here. */
+    .entry__thumb { flex-basis: auto; width: 100%; max-width: none; }
+    .entry__date { padding-top: 0; }
+  }
 
   .entry__title {
     font-family: var(--font-display);
