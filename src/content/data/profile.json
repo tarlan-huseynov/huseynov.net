@@ -19,8 +19,8 @@
     "This website brings those efforts together: my engineering experience, professional certifications, and contributions to the community."
   ],
   "about": [
-    "I build and operate cloud platforms, and most of my work is the unglamorous half: making infrastructure reproducible, deployments boring, and systems that page people less at three in the morning. That spans AWS, Kubernetes, Terraform, CI/CD and GitOps, and more recently agentic AI, which turns out to need exactly the same operational discipline as everything else.",
-    "The other half is community. I founded AWS User Group Baku in 2025 and we have run workshops, game days and talks across the city ever since, from immersion days at Holberton School to a build-and-ship morning in a coffee shop. I care about making technical knowledge practical: something people can understand, try, and use in their own work the same week."
+    "Day to day I design and operate the systems that software runs on: AWS environments, Kubernetes platforms, and the automation that carries code into production safely. Terraform, CI/CD and GitOps are the working tools, and applied generative AI is where a growing share of my attention goes, held to the same engineering standards as everything else.",
+    "The second half of what I do is community. I founded AWS User Group Baku in 2025 and have organized workshops, game days and talks there ever since, alongside technical writing on dev.to as an AWS Community Builder. Technical knowledge is most useful when it is specific and reproducible, so I try to share the details that make it usable rather than only the outcomes."
   ],
   "focusAreas": [
     {
