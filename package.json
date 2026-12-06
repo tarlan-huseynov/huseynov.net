@@ -18,10 +18,10 @@
     "test:interactions": "node scripts/test-interactions.mjs"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.6",
+    "@astrojs/sitemap": "^3.7.7",
     "@fontsource-variable/archivo": "5.3.0",
     "@fontsource-variable/martian-mono": "5.3.0",
-    "astro": "7.4.13"
+    "astro": "7.4.14"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
