@@ -136,6 +136,14 @@ async function readJsonOr(path, fallback) {
   try { return JSON.parse(await readFile(path, 'utf8')); } catch { return fallback; }
 }
 
+/** The fields the Credly sync owns, and the only ones worth a new timestamp. */
+const OWNED = ['name', 'issuer', 'issuedAt', 'expiresAt', 'status',
+               'verificationUrl', 'source', 'typeCategory'];
+
+function sameCredential(a, b) {
+  return OWNED.every((k) => (a[k] ?? null) === (b[k] ?? null));
+}
+
 async function main() {
   const conf = JSON.parse(await readFile(CONF, 'utf8'));
   const excluded = new Set(Object.keys(conf.excludeFromCertifications ?? {}));
@@ -171,7 +179,21 @@ async function main() {
       failures.push({ id: rec.id, reason: `validation failed: ${problems.join('; ')}` });
       continue;                                     // invalid never replaces good
     }
-    byId.set(rec.id, { ...rec, lastSyncedAt: now, publicationStatus: 'published' });
+    // Keep the previous timestamp when nothing about the credential actually
+    // changed. Stamping `now` unconditionally rewrote all 20 records on every
+    // run, so the daily refresh produced a pull request whose entire diff was
+    // timestamps. A review that is always noise stops being a review.
+    //
+    // Only the fields this sync owns are compared. `image` and `imageSource`
+    // are deliberately excluded: cache-badge-images.mjs rewrites `image` to
+    // the local cached path afterwards, so an incoming record never matches
+    // the stored one on those, and comparing them would defeat the check.
+    const prev = byId.get(rec.id);
+    byId.set(rec.id, {
+      ...rec,
+      lastSyncedAt: prev && sameCredential(prev, rec) ? prev.lastSyncedAt : now,
+      publicationStatus: 'published',
+    });
     fresh += 1;
   }
 

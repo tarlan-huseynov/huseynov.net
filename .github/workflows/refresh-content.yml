@@ -55,9 +55,25 @@ jobs:
           cat src/content/data/sync-health.json >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
+      # Nothing changed on most days, and an empty pull request is worse than
+      # no pull request: it trains the reviewer to merge without looking.
+      - name: Is there anything to publish?
+        id: changed
+        run: |
+          if [ -n "$(git status --porcelain -- src/content/data/credentials.json \
+                                                src/content/data/writing.json \
+                                                src/content/data/events.json \
+                                                public/images/badges public/images/events)" ]; then
+            echo "any=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "any=false" >> "$GITHUB_OUTPUT"
+            echo "No credential, article or artwork changed; nothing to open." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       # A PR rather than a push to main: the normal deploy path then runs
       # with full CI, and branch protection is respected rather than bypassed.
       - name: Open a pull request for any change
+        if: steps.changed.outputs.any == 'true'
         uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
           branch: automation/credential-refresh
@@ -72,5 +88,4 @@ jobs:
           add-paths: |
             src/content/data/credentials.json
             src/content/data/writing.json
-            src/content/data/sync-health.json
             public/images/badges
