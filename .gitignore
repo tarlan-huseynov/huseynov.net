@@ -79,3 +79,8 @@ C:\\*
 **/C:\\*
 lighthouse.*
 .lighthouseci/
+
+# Refresh diagnostics, rewritten every run and surfaced in the workflow
+# summary. Tracking it made the daily sync produce a pull request even when
+# no credential had changed.
+src/content/data/sync-health.json
