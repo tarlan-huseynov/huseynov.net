@@ -73,8 +73,24 @@ jobs:
         run: npx --yes wait-on http://127.0.0.1:4321 --timeout 60000
 
       # A real automated tool, not a manual review.
+      #
+      # The CLI bundles its own ChromeDriver, which tracks the latest Chrome
+      # release and so drifts ahead of the Chrome on the runner image. On
+      # 10 December that broke every pull request with "This version of
+      # ChromeDriver only supports Chrome version 159 / Current browser
+      # version is 158". The runner ships a ChromeDriver matched to its own
+      # Chrome, so use that one and let the pair move together.
       - name: axe accessibility audit
-        run: npx --yes @axe-core/cli@4.10.2 http://127.0.0.1:4321/ --exit
+        run: |
+          DRIVER="$(command -v chromedriver || true)"
+          if [ -n "$DRIVER" ]; then
+            echo "Using the runner's ChromeDriver at $DRIVER"
+            npx --yes @axe-core/cli@4.10.2 http://127.0.0.1:4321/ --exit \
+              --chromedriver-path "$DRIVER"
+          else
+            echo "No ChromeDriver on PATH; falling back to the bundled one."
+            npx --yes @axe-core/cli@4.10.2 http://127.0.0.1:4321/ --exit
+          fi
 
       - name: Smoke check the built output
         run: node scripts/smoke-test.mjs http://127.0.0.1:4321
